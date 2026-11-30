@@ -58,6 +58,7 @@ export function normaliseManifest(raw: unknown): Manifest {
               publishedAt: b.publishedAt,
               body: Array.isArray(b.body) ? b.body : undefined,
               bodyUrl: isStr(b.bodyUrl) ? b.bodyUrl : undefined,
+              markdownUrl: isStr(b.markdownUrl) ? b.markdownUrl : undefined,
               sources: Array.isArray(b.sources)
                 ? b.sources.filter((s: any) => s && isStr(s.label) && isStr(s.url))
                 : [],
@@ -119,6 +120,40 @@ async function fetchJson(url: string, signal?: AbortSignal): Promise<unknown> {
   }
 }
 
+async function fetchMarkdown(url: string): Promise<string> {
+  let res: Response;
+
+  try {
+    res = await fetch(url, {
+      headers: { Accept: 'text/markdown, text/plain;q=0.9' },
+      cache: 'no-cache',
+    });
+  } catch (err) {
+    throw new ContentError('Network error while loading briefing', err);
+  }
+
+  if (!res.ok) {
+    throw new ContentError(`Briefing request failed (${res.status})`);
+  }
+
+  const text = await res.text();
+
+  if (!text.trim()) {
+    throw new ContentError('Briefing Markdown is empty');
+  }
+
+  // A development server can return index.html for a missing file.
+  if (
+    res.headers.get('content-type')?.includes('text/html') ||
+    /^\s*(?:<!doctype html|<html\b)/i.test(text)
+  ) {
+    throw new ContentError('Expected Markdown but received an HTML page');
+  }
+
+  return text;
+}
+
+
 export function createHttpContentSource(manifestUrl: string): ContentSource {
   const absoluteManifest = new URL(manifestUrl, document.baseURI).toString();
   const resolveUrl = (u: string) => new URL(u, absoluteManifest.replace(/[^/]*$/, '')).toString();
@@ -144,6 +179,12 @@ export function createHttpContentSource(manifestUrl: string): ContentSource {
         const manifest = await loadManifest();
         const b = manifest.editions.find((e) => e.editionId === editionId)?.briefing;
         if (!b) throw new ContentError(`No briefing for edition ${editionId}`);
+
+        if (b.markdownUrl) {
+          const text = await fetchMarkdown(resolveUrl(b.markdownUrl));
+          return [{ type: 'markdown', text }] satisfies BriefingBlock[];
+        }
+
         if (b.body) return normaliseBlocks(b.body);
         if (!b.bodyUrl) return [];
         // Manifest-relative body URLs resolve against the manifest location.

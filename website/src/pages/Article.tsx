@@ -80,6 +80,10 @@ export function ArticlePage({ editionId }: { editionId: string }) {
   const older = all[idx + 1];
   const episode = publishedEpisodes(m).find((e) => e.editionId === editionId && e.hasAudio) ?? null;
 
+  const isMarkdown = body.blocks?.some(
+    (block) => block.type === 'markdown',
+  ) ?? false;
+
   return (
     <div className="container page-pad article-page">
       {back}
@@ -95,12 +99,14 @@ export function ArticlePage({ editionId }: { editionId: string }) {
               headingLevel={1}
             />
           </header>
-          <Recap briefing={briefing} />
+          {body.blocks && !isMarkdown && <Recap briefing={briefing} />}
           <div className="article-body prose">
             {body.blocks ? (
               <>
                 <BriefingBlocks blocks={body.blocks} idPrefix={`a-${briefing.editionId}`} />
-                <SourceList sources={briefing.sources} isSample={briefing.isSample} />
+                {!isMarkdown && (
+                  <SourceList sources={briefing.sources} isSample={briefing.isSample} />
+                )}
               </>
             ) : body.error ? (
               <p className="inline-error" role="alert">

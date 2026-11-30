@@ -1,14 +1,14 @@
 import { Fragment, type ReactNode } from 'react';
+import Markdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import type { BriefingBlock, SourceLink } from '../content/types';
 import { ExternalIcon } from './Icons';
 
 /**
- * Safe briefing renderer. Content arrives as structured blocks; strings are
- * rendered as React text nodes (auto-escaped). The only inline syntax is
- * **bold** and [label](url), and links are restricted to http(s) or relative
- * URLs. No dangerouslySetInnerHTML anywhere.
+ * Renders existing structured samples and full Markdown briefings.
+ * Markdown uses the site's existing link and table presentation.
+ * Raw HTML is not rendered.
  */
-
 export function safeHref(url: string): string | null {
   try {
     const u = new URL(url, document.baseURI);
@@ -91,11 +91,51 @@ function Cell({ value }: { value: string }) {
   return <>{t}</>;
 }
 
+function MarkdownBriefing({ text }: { text: string }) {
+  return (
+    <Markdown
+      remarkPlugins={[remarkGfm]}
+      skipHtml
+      components={{
+        h1: () => null,
+        h2: ({ children }) => (
+          <h2 className="prose-h">{children}</h2>
+        ),
+        h3: ({ children }) => (
+          <h3 className="prose-h prose-subheading">{children}</h3>
+        ),
+        h4: ({ children }) => (
+          <h4 className="prose-h prose-subheading">{children}</h4>
+        ),
+        a: ({ href, children }) =>
+          href ? <ExtLink href={href}>{children}</ExtLink> : <>{children}</>,
+        table: ({ children }) => (
+          <div className="data-table-wrap">
+            <div
+              className="data-table-scroll"
+              tabIndex={0}
+              role="region"
+              aria-label="Briefing data table"
+            >
+              <table className="data-table markdown-table">{children}</table>
+            </div>
+          </div>
+        ),
+      }}
+    >
+      {text}
+    </Markdown>
+  );
+}
+
+
 export function BriefingBlocks({ blocks, idPrefix }: { blocks: BriefingBlock[]; idPrefix: string }) {
   return (
     <>
       {blocks.map((b, i) => {
         switch (b.type) {
+          case 'markdown':
+            return <MarkdownBriefing key={i} text={b.text} />;
           case 'heading':
             return (
               <h3 key={i} id={`${idPrefix}-${slug(b.text)}`} className="prose-h">

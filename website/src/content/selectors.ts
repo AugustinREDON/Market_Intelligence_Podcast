@@ -65,19 +65,64 @@ export function dailyState(m: Manifest, now = Date.now()): DailyState {
 const stripInline = (s: string) => s.replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 const words = (s: string) => stripInline(s).trim().split(/\s+/).filter(Boolean).length;
 
+function markdownWordCount(text: string): number {
+  const readable = text
+    // The website header displays the document title.
+    .replace(/^#\s+.*$/gm, '')
+    // Remove table separator rows and Markdown formatting markers.
+    .replace(/^\s*\|?[\s:|-]+\|[\s:|-]*$/gm, '')
+    .replace(/^\s{0,3}#{2,6}\s+/gm, '')
+    .replace(/^\s*(?:[-*+]|\d+[.)])\s+/gm, '')
+    .replace(/[|*_`~]/g, ' ');
+
+  return words(readable);
+}
+
 export function blockWordCount(blocks: BriefingBlock[]): number {
   let n = 0;
+
   for (const b of blocks) {
-    if (b.type === 'list') b.items.forEach((i) => (n += words(i)));
-    else if (b.type === 'table') n += words(b.caption ?? '') + b.rows.flat().length;
-    else n += words(b.text);
+    if (b.type === 'markdown') {
+      n += markdownWordCount(b.text);
+    } else if (b.type === 'list') {
+      b.items.forEach((item) => (n += words(item)));
+    } else if (b.type === 'table') {
+      n += words(b.caption ?? '') + b.rows.flat().length;
+    } else {
+      n += words(b.text);
+    }
   }
+
   return n;
 }
 
-export function briefingWordCount(b: BriefingItem, body: BriefingBlock[] | null): number {
-  if (b.wordCount) return b.wordCount;
-  return words(b.title) + words(b.summary) + b.takeaways.reduce((s, t) => s + words(t), 0) + (body ? blockWordCount(body) : 0);
+export function blockSectionCount(blocks: BriefingBlock[]): number {
+  return blocks.reduce((total, block) => {
+    if (block.type === 'heading') return total + 1;
+    if (block.type === 'markdown') {
+      return total + (block.text.match(/^##[ \t]+\S.*$/gm)?.length ?? 0);
+    }
+    return total;
+  }, 0);
+}
+
+export function briefingWordCount(
+  b: BriefingItem,
+  body: BriefingBlock[] | null,
+): number {
+  if (b.wordCount != null) return b.wordCount;
+
+  // Full Markdown already contains the executive summary and sources.
+  if (body?.some((block) => block.type === 'markdown')) {
+    return blockWordCount(body);
+  }
+
+  return (
+    words(b.title) +
+    words(b.summary) +
+    b.takeaways.reduce((total, takeaway) => total + words(takeaway), 0) +
+    (body ? blockWordCount(body) : 0)
+  );
 }
 
 export const WORDS_PER_MINUTE = 230;

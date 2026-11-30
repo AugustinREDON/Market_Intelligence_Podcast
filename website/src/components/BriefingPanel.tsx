@@ -1,6 +1,11 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { BriefingBlock, BriefingItem, EpisodeItem } from '../content/types';
-import { briefingWordCount, readingMinutes, blockWordCount } from '../content/selectors';
+import {
+  briefingWordCount,
+  readingMinutes,
+  blockWordCount,
+  blockSectionCount,
+} from '../content/selectors';
 import { formatDate, formatDuration, formatNumber, formatTimeParts, isoDay } from '../lib/format';
 import { href } from '../lib/router';
 import { useBriefingBody } from '../state/content';
@@ -146,7 +151,8 @@ export function BriefingPanel({
   const pendingReturn = useRef(false);
   const regionId = `briefing-full-${briefing.editionId}`;
 
-  const sections = blocks?.filter((b) => b.type === 'heading').length ?? 0;
+  const isMarkdown = blocks?.some((block) => block.type === 'markdown') ?? false;
+  const sections = blocks ? blockSectionCount(blocks) : 0;
   const remainingMin = blocks ? readingMinutes(blockWordCount(blocks)) : null;
 
   const collapse = () => {
@@ -221,7 +227,7 @@ export function BriefingPanel({
       )}
 
       <div id={regionId} className="briefing-full" hidden={!expanded} data-testid="region-briefing-full">
-        {blocks && refined && (
+        {blocks && refined && !isMarkdown && (
           <div className="hb-extra">
             {briefing.takeaways.length > 0 && (
               <section aria-labelledby={`${regionId}-tk`}>
@@ -245,7 +251,7 @@ export function BriefingPanel({
               <div>
                 <dt>Length</dt>
                 <dd>
-                  {formatNumber(briefingWordCount(briefing, blocks))} words · {blocks.filter((b) => b.type === 'heading').length} sections
+                  {formatNumber(briefingWordCount(briefing, blocks))} words · {sections} sections
                 </dd>
               </div>
             </dl>
@@ -254,7 +260,9 @@ export function BriefingPanel({
         {blocks ? (
           <div className="prose">
             <BriefingBlocks blocks={blocks} idPrefix={briefing.editionId} />
-            <SourceList sources={briefing.sources} isSample={briefing.isSample} />
+              {!isMarkdown && (
+                <SourceList sources={briefing.sources} isSample={briefing.isSample} />
+              )}
           </div>
         ) : (
           <SkeletonLines lines={8} />

@@ -13,6 +13,20 @@
   },
   "editions": [
     {
+      "editionId": "2026-10-27",
+      "topics": ["Markets", "AI", "Macro", "Earnings"],
+      "briefing": {
+        "status": "published",
+        "title": "Market Intelligence Briefing — October 27, 2026",
+        "summary": "AI stocks extend their recovery as investors weigh infrastructure financing, technology earnings and the Federal Reserve decision.",
+        "takeaways": [],
+        "publishedAt": "2026-10-27T18:27:54-04:00",
+        "markdownUrl": "briefings/2026-10-27.md",
+        "sources": []
+      },
+      "episode": null
+    },
+    {
       "editionId": "2026-11-13",
       "topics": [
         "Macro",

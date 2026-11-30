@@ -15,8 +15,9 @@ export interface SourceLink {
   publisher?: string;
 }
 
-/** Structured, safe briefing body. No raw HTML is ever rendered. */
+/** Briefing content rendered without raw HTML. */
 export type BriefingBlock =
+  | { type: 'markdown'; text: string }
   | { type: 'heading'; text: string }
   | { type: 'paragraph'; text: string }
   | { type: 'list'; items: string[]; ordered?: boolean }
@@ -46,6 +47,8 @@ export interface Briefing {
   /** Either inline blocks or a URL (relative to the manifest) to a BriefingBody JSON file. */
   body?: BriefingBlock[];
   bodyUrl?: string;
+  /** Full generated Markdown document, including its title and sources. */
+  markdownUrl?: string;
   sources: SourceLink[];
   /** Optional overrides; otherwise computed from the text. */
   wordCount?: number;
