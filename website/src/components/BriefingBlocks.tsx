@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from 'react';
+import { Children, Fragment, useId, type ReactNode } from 'react';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import type { BriefingBlock, SourceLink } from '../content/types';
@@ -92,42 +92,133 @@ function Cell({ value }: { value: string }) {
 }
 
 function MarkdownBriefing({ text }: { text: string }) {
+  const instanceId = useId().replace(/:/g, '');
+  const footnotePrefix = `briefing-${instanceId}-`;
+
   return (
-    <Markdown
-      remarkPlugins={[remarkGfm]}
-      skipHtml
-      components={{
-        h1: () => null,
-        h2: ({ children }) => (
-          <h2 className="prose-h">{children}</h2>
-        ),
-        h3: ({ children }) => (
-          <h3 className="prose-h prose-subheading">{children}</h3>
-        ),
-        h4: ({ children }) => (
-          <h4 className="prose-h prose-subheading">{children}</h4>
-        ),
-        a: ({ href, children }) =>
-          href ? <ExtLink href={href}>{children}</ExtLink> : <>{children}</>,
-        table: ({ children }) => (
-          <div className="data-table-wrap">
-            <div
-              className="data-table-scroll"
-              tabIndex={0}
-              role="region"
-              aria-label="Briefing data table"
+    <div className="markdown-briefing">
+      <Markdown
+        remarkPlugins={[remarkGfm]}
+        remarkRehypeOptions={{
+          footnoteLabel: 'Sources',
+          clobberPrefix: footnotePrefix,
+        }}
+        skipHtml
+        components={{
+          h1: () => null,
+
+          h2: ({ children, id, className }) => (
+            <h2
+              id={id}
+              className={
+                className === 'sr-only' ? 'sr-only' : 'prose-h'
+              }
             >
-              <table className="data-table markdown-table">{children}</table>
+              {children}
+            </h2>
+          ),
+
+          h3: ({ children, id }) => (
+            <h3 id={id} className="prose-h prose-subheading">
+              {children}
+            </h3>
+          ),
+
+          h4: ({ children, id }) => (
+            <h4 id={id} className="prose-h prose-subheading">
+              {children}
+            </h4>
+          ),
+
+          p: ({ node, children }) => {
+            const onlyChild =
+              node?.children.length === 1 ? node.children[0] : null;
+
+            const isSubtitle =
+              onlyChild?.type === 'element' &&
+              onlyChild.tagName === 'em';
+
+            return (
+              <p className={isSubtitle ? 'markdown-subtitle' : undefined}>
+                {children}
+              </p>
+            );
+          },
+
+          a: ({ node, href, children, ...props }) => {
+            void node;
+
+            if (!href) return <>{children}</>;
+
+            // Preserve footnote targets, backlinks and accessibility attributes.
+            if (href.startsWith('#')) {
+              return (
+                <a {...props} href={href}>
+                  {children}
+                </a>
+              );
+            }
+
+            return <ExtLink href={href}>{children}</ExtLink>;
+          },
+
+          td: ({ children, style }) => (
+            <td style={style}>
+              {Children.map(children, (child) => {
+                if (typeof child !== 'string') return child;
+
+                const value = child.trim();
+
+                if (/^▲\s*\+/.test(value)) {
+                  return (
+                    <span className="markdown-delta markdown-delta-up">
+                      {child}
+                    </span>
+                  );
+                }
+
+                if (/^▼\s*[−-]/.test(value)) {
+                  return (
+                    <span className="markdown-delta markdown-delta-down">
+                      {child}
+                    </span>
+                  );
+                }
+
+                if (/^—\s+0(?:\.0+)?(?:%|\s*bps?)?$/.test(value)) {
+                  return (
+                    <span className="markdown-delta markdown-delta-flat">
+                      {child}
+                    </span>
+                  );
+                }
+
+                return child;
+              })}
+            </td>
+          ),
+
+          table: ({ children }) => (
+            <div className="data-table-wrap">
+              <div
+                className="data-table-scroll"
+                tabIndex={0}
+                role="region"
+                aria-label="Briefing data table"
+              >
+                <table className="data-table markdown-table">
+                  {children}
+                </table>
+              </div>
             </div>
-          </div>
-        ),
-      }}
-    >
-      {text}
-    </Markdown>
+          ),
+        }}
+      >
+        {text}
+      </Markdown>
+    </div>
   );
 }
-
 
 export function BriefingBlocks({ blocks, idPrefix }: { blocks: BriefingBlock[]; idPrefix: string }) {
   return (

@@ -1062,3 +1062,92 @@
     font-size: 1rem;
   }
 }
+
+/* ---------- Markdown briefing presentation ---------- */
+
+:root[data-theme='mip'] .markdown-briefing .markdown-subtitle {
+  margin: 0.35rem 0 1.25rem;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+:root[data-theme='mip'] .markdown-briefing .markdown-subtitle em {
+  font-style: normal;
+}
+
+/* The as-of line follows the hidden Markdown title. */
+:root[data-theme='mip'] .markdown-briefing > .markdown-subtitle:first-child {
+  margin-top: 0;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bring category subtitles closer to their story headlines. */
+:root[data-theme='mip'] .markdown-briefing .prose-h:has(+ .markdown-subtitle) {
+  margin-bottom: 0.35rem;
+}
+
+:root[data-theme='mip'] .markdown-briefing .data-table-wrap {
+  margin-block: 1rem 1.5rem;
+}
+
+:root[data-theme='mip'] .markdown-briefing .markdown-delta {
+  white-space: nowrap;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-theme='mip'] .markdown-briefing .markdown-delta-up {
+  color: #167044;
+}
+
+:root[data-theme='mip'] .markdown-briefing .markdown-delta-down {
+  color: #b42318;
+}
+
+:root[data-theme='mip'] .markdown-briefing .markdown-delta-flat {
+  color: var(--text-muted);
+}
+
+/* Compact superscript citations with comfortable click targets. */
+:root[data-theme='mip'] .markdown-briefing sup {
+  font-size: 0.7em;
+  line-height: 0;
+}
+
+:root[data-theme='mip'] .markdown-briefing a[data-footnote-ref] {
+  padding-inline: 0.12em;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+:root[data-theme='mip'] .markdown-briefing a[data-footnote-ref]:hover {
+  text-decoration: underline;
+}
+
+/* The document supplies the visible Sources heading. */
+:root[data-theme='mip'] .markdown-briefing section[data-footnotes] {
+  margin-top: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+:root[data-theme='mip'] .markdown-briefing section[data-footnotes] ol {
+  padding-left: 1.5rem;
+}
+
+:root[data-theme='mip'] .markdown-briefing section[data-footnotes] li + li {
+  margin-top: 0.75rem;
+}
+
+:root[data-theme='mip'] .markdown-briefing section[data-footnotes] p {
+  margin-block: 0.35rem;
+}
+
+:root[data-theme='mip'] .markdown-briefing [id] {
+  scroll-margin-top: 6rem;
+}
