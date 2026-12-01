@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1280" viewBox="0 0 1280 1280">
+  <title>Market Intelligence Podcast</title>
+  <desc>Golden yellow capital M with orange extrusion and a transparent rising chart cut through the entire letter.</desc>
+  <defs>
+    <linearGradient id="front" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffda00"/>
+      <stop offset="1" stop-color="#ffd000"/>
+    </linearGradient>
+    <linearGradient id="depth" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff8b00"/>
+      <stop offset="1" stop-color="#ff7900"/>
+    </linearGradient>
+    <mask id="chart-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="1280" style="mask-type:luminance">
+      <path fill="white" d="M0 0H1280V1280H0Z"/>
+      <path d="M-20 934 443 615 665 746 1280 324" fill="none" stroke="black" stroke-width="74" stroke-linejoin="miter"/>
+    </mask>
+  </defs>
+  <g mask="url(#chart-cut)">
+    <path fill="url(#depth)" d="M96 312Q96 260 126 222L169 168Q193 142 229 142H418Q471 142 493 202L623 514 766 200Q791 142 846 142H1032Q1086 142 1114 210L1141 270Q1156 291 1156 315V1032Q1156 1126 1062 1126H942Q849 1126 849 1032V724L729 984Q710 1028 665 1028H587Q548 1028 530 985L399 728V1040Q399 1126 313 1126H190Q96 1126 96 1036Z"/>
+    <path fill="url(#depth)" d="M399 728 450 837V983Q450 1067 389 1110L358 1040Z"/>
+    <path fill="url(#depth)" d="M849 724 793 850V972Q793 1065 865 1104L904 1020Z"/>
+    <path fill="url(#front)" d="M96 312Q96 215 190 215H393Q453 215 482 280L623 634 793 281Q825 215 879 215H1055Q1156 215 1156 315V1032Q1156 1126 1062 1126H942Q849 1126 849 1032V724L729 984Q710 1028 665 1028H587Q548 1028 530 985L399 728V1040Q399 1126 313 1126H190Q96 1126 96 1036Z"/>
+  </g>
+</svg>
