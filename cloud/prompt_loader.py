@@ -8,11 +8,10 @@ PROMPTS_DIR = Path(__file__).resolve().parent.parent / "prompts"
 
 # Each prompt bundle must include the same core set of templates so the loader
 # can return a predictable structure for downstream processing.
+# Only templates used by briefing and script generation are required.
 REQUIRED_PROMPTS = (
-    "workflow",
     "briefing",
     "podcast",
-    "delivery",
 )
 
 

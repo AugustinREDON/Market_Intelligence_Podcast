@@ -26,8 +26,9 @@ CODE_FILES = [
 ]
 
 PROMPT_FILES = [
-    f"prompts/v1/{name}.md"
-    for name in ("workflow", "briefing", "podcast", "delivery")
+    f"prompts/{version}/{name}.md"
+    for version in ("v1", "v2")
+    for name in ("briefing", "podcast")
 ]
 
 
