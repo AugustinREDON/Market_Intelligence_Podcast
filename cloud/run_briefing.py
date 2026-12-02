@@ -141,7 +141,7 @@ def start_run(args, client):
         "timezone": "America/Toronto",
         "as_of_timestamp": now.isoformat(),
         "run_id": args.run_id,
-        "prompt_version": "v1",
+        "prompt_version": args.prompt_version,
     }
 
     bundle = load_prompt_bundle(run_context["prompt_version"])
@@ -243,6 +243,11 @@ def main():
     parser.add_argument("action", choices=["start", "resume", "reprocess"])
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--no-prior-state", action="store_true")
+    parser.add_argument(
+        "--prompt-version",
+        default="v1",
+        help="Prompt bundle for a new run; defaults to v1.",
+    )
     args = parser.parse_args()
 
     # Validate the ID before using it as part of a filesystem path.

@@ -111,7 +111,15 @@ Place references such as [^1] immediately after the paragraph, table row, or rel
 
 Number sources sequentially by first appearance. Reuse the same identifier whenever the same source is cited again. Use multiple references when a passage relies on multiple sources.
 
-Place all footnote definitions at the end of the document under Sources. Each definition must identify the publisher or institution, describe the specific source, and include an ordinary Markdown link. Include publication dates or times when relevant.
+Place all footnote definitions at the end of the document under Sources. Each definition must contain one Markdown link whose label combines the publisher or institution and the specific page, article, release, filing, or dataset title. Use this format:
+
+[^1]: [Publisher or institution — Specific source title](URL)
+
+Keep the source list compact: no bare URLs, repeated publisher labels, explanatory paragraphs, or duplicate bibliography. Preserve material publication dates, observation times, and timing qualifications beside the claims they qualify in the report.
+
+After the linked source title, include the publication date and time when available and relevant. Do not invent missing times or timezone information.
+
+Do not append parenthetical source links after numbered footnote references. Paragraphs and table rows must use numbered references only.
 
 Every reference must have a matching definition. Do not include unused definitions.
 
@@ -338,9 +346,11 @@ The categories guide research, ordering, and navigation. Present them as subtitl
 
 For each story:
 
-- use an unnumbered Markdown H2 containing a concise, descriptive story headline;
+- use an unnumbered Markdown H2 containing a concise, engaging editorial headline that captures the story's distinctive tension, consequence, or unanswered question;
 - immediately beneath it, use one italicized category subtitle;
 - begin the reporting and analysis after a blank line.
+
+Give story headlines personality while keeping their meaning clear. Prefer concrete language, active verbs, and a specific business or investment angle over generic descriptions of the topic. Vary the phrasing across stories. Avoid clickbait, strained wordplay, unsupported implications, and repetitive headline formulas.
 
 Use this pattern:
 
@@ -409,6 +419,12 @@ Include, where relevant:
 - emerging economic, technological, or industry trends worth monitoring;
 - unusual or noteworthy events that could become relevant to investors or businesses over time.
 
+Explicitly review significant executive appearances before lawmakers or regulators, congressional hearings, investigations, court proceedings, and export-control developments involving consequential companies or industries.
+
+Include a concise Radar item when a verified event could materially affect market access, corporate governance, competitive conditions, or business strategy, even without an observable stock-price reaction. Explain the business connection without inventing a market impact. Distinguish scheduled appearances, allegations, testimony, findings, and enacted policy.
+
+When a material scheduled event falls within the catalyst window, also include its verified date and time in Key Upcoming Catalysts. Develop it as a full story only when the available evidence and significance justify that treatment.
+
 Do not require an immediate market reaction for a development to be included.
 
 The purpose of this section is to surface important, unusual, or potentially consequential developments that an informed investor or business professional would benefit from knowing.
@@ -457,7 +473,7 @@ Consumer confidence improved despite weaker spending intentions.[^1]
 
 Its corresponding definition at the end should use:
 
-[^1]: Publisher or institution — [Specific article, release, filing, or dataset](URL), publication date or time when relevant.
+[^1]: [Publisher or institution — Specific article, release, filing, or dataset](URL), publication date or time when relevant.
 
 The example demonstrates formatting only. Do not reproduce its claim or placeholders unless supported by the current run's research.
 

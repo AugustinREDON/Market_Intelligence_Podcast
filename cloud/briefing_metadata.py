@@ -13,6 +13,16 @@ HEADING = re.compile(
 
 
 def _plain_text(text, field):
+
+    # Omit a trailing parenthetical source link attached to numbered
+    # footnotes from metadata. The original briefing remains untouched.
+    text = re.sub(
+        r"(\[\^[0-9]+\](?:\[\^[0-9]+\])*)"
+        r"[ \t]+\(\[[^\]\n]+\]\(https?://[^()\s]+\)\)[ \t]*$",
+        r"\1",
+        text,
+    )
+
     # Remove numbered footnote references, preserving adjacent punctuation.
     text = re.sub(r"\[\^[0-9]+\]", "", text)
 

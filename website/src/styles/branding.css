@@ -1151,3 +1151,43 @@
 :root[data-theme='mip'] .markdown-briefing [id] {
   scroll-margin-top: 6rem;
 }
+
+/* Superscript source numbers beside linked source titles. */
+:root[data-theme='mip'] .markdown-briefing section[data-footnotes] > ol {
+  list-style: none;
+  padding-left: 0;
+  counter-reset: briefing-source;
+}
+
+:root[data-theme='mip'] .markdown-briefing section[data-footnotes] > ol > li {
+  position: relative;
+  padding-left: 1.75em;
+  counter-increment: briefing-source;
+}
+
+:root[data-theme='mip'] .markdown-briefing section[data-footnotes] > ol > li::before {
+  content: counter(briefing-source);
+  position: absolute;
+  top: 0.1em;
+  left: 0;
+  font-size: 0.72em;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-theme='mip'] .markdown-briefing section[data-footnotes] > ol > li > p {
+  margin-block: 0;
+}
+
+/* Separate major story categories within Markdown briefings. */
+:root[data-theme='mip'] .markdown-briefing h2.markdown-category-start {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+/* No closing divider below the briefing. */
+:root[data-theme='mip'] .article-foot {
+  border-top: 0;
+}

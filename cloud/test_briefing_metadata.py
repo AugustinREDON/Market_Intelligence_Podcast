@@ -19,6 +19,19 @@ def make_briefing(title="Market outlook", summary="Markets rose.[^1]"):
 
 
 class BriefingMetadataTests(unittest.TestCase):
+
+    def test_omits_trailing_source_link_after_footnotes(self):
+        markdown = make_briefing(
+            summary=(
+                "Markets rose.[^1][^2] "
+                "([example.com](https://example.com/report))"
+            ),
+        )
+        self.assertEqual(
+            extract_briefing_metadata(markdown)["summary"],
+            "Markets rose.",
+        )
+
     def test_extracts_only_title_and_summary(self):
         self.assertEqual(
             extract_briefing_metadata(make_briefing()),

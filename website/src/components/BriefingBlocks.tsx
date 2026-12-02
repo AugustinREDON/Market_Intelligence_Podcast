@@ -91,6 +91,84 @@ function Cell({ value }: { value: string }) {
   return <>{t}</>;
 }
 
+type CategoryMarkdownNode = {
+  type: string;
+  depth?: number;
+  value?: string;
+  children?: CategoryMarkdownNode[];
+  data?: {
+    hProperties?: Record<string, unknown>;
+  };
+};
+
+function remarkCategoryDividers() {
+  return (tree: CategoryMarkdownNode) => {
+    const categories = new Set([
+      'Top Market-Moving Developments',
+      'Macro, Federal Reserve, and Rates',
+      'Equities and Corporate Developments',
+      'Global Markets, FX, and Commodities',
+      'Positioning, Volatility, and Market Internals',
+    ]);
+
+    const textOf = (node: CategoryMarkdownNode): string =>
+      node.value ?? node.children?.map(textOf).join('') ?? '';
+
+    const supportingSections = new Set([
+      'market snapshot',
+      'market & business radar',
+      'key upcoming catalysts',
+      'what investors should watch next',
+      'sources',
+    ]);
+
+    let previousCategory: string | null = null;
+    const nodes = tree.children ?? [];
+
+    nodes.forEach((heading, index) => {
+      if (heading.type !== 'heading' || heading.depth !== 2) return;
+
+      if (supportingSections.has(textOf(heading).trim().toLowerCase())) {
+        heading.data = {
+          ...heading.data,
+          hProperties: {
+            ...heading.data?.hProperties,
+            className: ['markdown-category-start'],
+          },
+        };
+        previousCategory = null;
+        return;
+      }
+
+      const paragraph = nodes[index + 1];
+      const emphasis = paragraph?.children?.[0];
+
+      if (
+        paragraph?.type !== 'paragraph' ||
+        paragraph.children?.length !== 1 ||
+        emphasis?.type !== 'emphasis'
+      ) {
+        return;
+      }
+
+      const category = textOf(emphasis).split('·')[0].trim();
+      if (!categories.has(category)) return;
+
+      if (category !== previousCategory) {
+        heading.data = {
+          ...heading.data,
+          hProperties: {
+            ...heading.data?.hProperties,
+            className: ['markdown-category-start'],
+          },
+        };
+      }
+
+      previousCategory = category;
+    });
+  };
+}
+
 function MarkdownBriefing({ text }: { text: string }) {
   const instanceId = useId().replace(/:/g, '');
   const footnotePrefix = `briefing-${instanceId}-`;
@@ -98,7 +176,7 @@ function MarkdownBriefing({ text }: { text: string }) {
   return (
     <div className="markdown-briefing">
       <Markdown
-        remarkPlugins={[remarkGfm]}
+        remarkPlugins={[remarkGfm, remarkCategoryDividers]}
         remarkRehypeOptions={{
           footnoteLabel: 'Sources',
           clobberPrefix: footnotePrefix,
@@ -111,7 +189,9 @@ function MarkdownBriefing({ text }: { text: string }) {
             <h2
               id={id}
               className={
-                className === 'sr-only' ? 'sr-only' : 'prose-h'
+                className === 'sr-only'
+                  ? 'sr-only'
+                  : ['prose-h', className].filter(Boolean).join(' ')
               }
             >
               {children}
@@ -160,6 +240,16 @@ function MarkdownBriefing({ text }: { text: string }) {
             }
 
             return <ExtLink href={href}>{children}</ExtLink>;
+          },
+
+          ol: ({ node, children, ...props }) => {
+            void node;
+
+            return (
+              <ol {...props} role="list">
+                {children}
+              </ol>
+            );
           },
 
           td: ({ children, style }) => (
