@@ -374,7 +374,7 @@ class TextWorkflowTests(unittest.TestCase):
 
     def test_acceptance_requires_exact_completed_snapshot(self):
         for stage, next_state in (
-            ("briefing", "PrepareScript"),
+            ("briefing", "PublishBriefing"),
             ("script", "PrepareAudio"),
         ):
             title = stage.title()

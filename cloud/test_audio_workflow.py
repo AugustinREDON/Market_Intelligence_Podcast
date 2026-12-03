@@ -115,7 +115,9 @@ class AudioWorkflowTests(unittest.TestCase):
         self.assertEqual(
             self.route("CheckAcknowledgedAudioRelease"), "ChooseFinalAudioOutcome"
         )
-        self.assertEqual(self.route("ChooseFinalAudioOutcome"), "AudioPipelineSucceeded")
+        self.assertEqual(
+            self.route("ChooseFinalAudioOutcome"), "PublishEpisode"
+        )
         self.data["audio_failure"] = {"Error": "EarlierFailure"}
         self.assertEqual(self.route("ChooseFinalAudioOutcome"), "AudioFailedAfterCleanup")
 

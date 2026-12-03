@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 from cloud.step_functions.audio_workflow import build_audio_states
+from cloud.step_functions.publication_workflow import add_publication_states
 
 LAMBDA_ARN = (
     "arn:aws:lambda:us-east-2:340015815972:"
@@ -76,7 +77,10 @@ def apply_shared_deadlines(states):
         deadline = "work_deadline"
         expired = "WorkflowWorkDeadlineExceeded"
 
-        if action in cleanup_actions:
+        if action == "publish_episode":
+            deadline = "cleanup_deadline"
+            expired = "PublicationFailedAfterCleanup"
+        elif action in cleanup_actions:
             deadline = "cleanup_deadline"
             expired = "WorkflowCleanupDeadlineExceeded"
         elif action == "start_audio_worker":
@@ -534,6 +538,7 @@ def build_definition():
         instance_id="i-0acf87a780fb97103",
     ))
 
+    add_publication_states(states, lambda_arn=LAMBDA_ARN)
     apply_shared_deadlines(states)
 
     return {

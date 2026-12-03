@@ -318,7 +318,7 @@
               "StringEqualsPath": "$.briefing_retrieve.snapshot_filename"
             }
           ],
-          "Next": "BudgetBeforePrepareScript"
+          "Next": "BudgetBeforePublishBriefing"
         }
       ],
       "Default": "UnexpectedStageResult"
@@ -2206,7 +2206,7 @@
               "StringEquals": "audio_completion_verified"
             }
           ],
-          "Next": "AudioPipelineSucceeded"
+          "Next": "BudgetBeforePublishEpisode"
         }
       ],
       "Default": "AudioFailedAfterCleanup"
@@ -2223,6 +2223,164 @@
       "Type": "Fail",
       "Error": "AudioFailedAfterCleanup",
       "Cause": "Audio failed; worker stopped and ownership released. Inspect $.audio_failure."
+    },
+    "PublishBriefing": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-2:340015815972:function:mip_generate_text",
+      "Parameters": {
+        "action": "publish_briefing",
+        "run_id.$": "$.run_context.run_id"
+      },
+      "ResultPath": "$.briefing_publication",
+      "TimeoutSeconds": 125,
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.briefing_publication_error",
+          "Next": "BudgetBeforePrepareScript"
+        }
+      ],
+      "Next": "CheckBriefingPublication"
+    },
+    "CheckBriefingPublication": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "And": [
+            {
+              "Variable": "$.briefing_publication.status",
+              "StringEquals": "briefing_publication_completed"
+            },
+            {
+              "Variable": "$.briefing_publication.run_id",
+              "StringEqualsPath": "$.run_context.run_id"
+            },
+            {
+              "Variable": "$.briefing_publication.mode",
+              "StringEquals": "publish"
+            },
+            {
+              "Variable": "$.briefing_publication.generation_requested",
+              "BooleanEquals": false
+            }
+          ],
+          "Next": "BudgetBeforePrepareScript"
+        }
+      ],
+      "Default": "RecordBriefingPublicationFailure"
+    },
+    "PublishEpisode": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-2:340015815972:function:mip_generate_text",
+      "Parameters": {
+        "action": "publish_episode",
+        "run_id.$": "$.run_context.run_id"
+      },
+      "ResultPath": "$.episode_publication",
+      "TimeoutSeconds": 125,
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.episode_publication_error",
+          "Next": "PublicationFailedAfterCleanup"
+        }
+      ],
+      "Next": "CheckEpisodePublication"
+    },
+    "CheckEpisodePublication": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "And": [
+            {
+              "Variable": "$.episode_publication.status",
+              "StringEquals": "episode_publication_completed"
+            },
+            {
+              "Variable": "$.episode_publication.run_id",
+              "StringEqualsPath": "$.run_context.run_id"
+            },
+            {
+              "Variable": "$.episode_publication.mode",
+              "StringEquals": "publish"
+            },
+            {
+              "Variable": "$.episode_publication.generation_requested",
+              "BooleanEquals": false
+            }
+          ],
+          "Next": "CheckFinalPublicationOutcome"
+        }
+      ],
+      "Default": "PublicationFailedAfterCleanup"
+    },
+    "RecordBriefingPublicationFailure": {
+      "Type": "Pass",
+      "Result": {
+        "Error": "UnexpectedBriefingPublicationResult"
+      },
+      "ResultPath": "$.briefing_publication_error",
+      "Next": "BudgetBeforePrepareScript"
+    },
+    "CheckFinalPublicationOutcome": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "And": [
+            {
+              "Variable": "$.briefing_publication_error",
+              "IsPresent": false
+            },
+            {
+              "Variable": "$.episode_publication_error",
+              "IsPresent": false
+            },
+            {
+              "Variable": "$.briefing_publication.status",
+              "StringEquals": "briefing_publication_completed"
+            },
+            {
+              "Variable": "$.briefing_publication.run_id",
+              "StringEqualsPath": "$.run_context.run_id"
+            },
+            {
+              "Variable": "$.briefing_publication.mode",
+              "StringEquals": "publish"
+            },
+            {
+              "Variable": "$.briefing_publication.generation_requested",
+              "BooleanEquals": false
+            },
+            {
+              "Variable": "$.episode_publication.status",
+              "StringEquals": "episode_publication_completed"
+            },
+            {
+              "Variable": "$.episode_publication.run_id",
+              "StringEqualsPath": "$.run_context.run_id"
+            },
+            {
+              "Variable": "$.episode_publication.mode",
+              "StringEquals": "publish"
+            },
+            {
+              "Variable": "$.episode_publication.generation_requested",
+              "BooleanEquals": false
+            }
+          ],
+          "Next": "AudioPipelineSucceeded"
+        }
+      ],
+      "Default": "PublicationFailedAfterCleanup"
+    },
+    "PublicationFailedAfterCleanup": {
+      "Type": "Fail",
+      "Error": "PublicationFailedAfterCleanup",
+      "Cause": "Audio completed, worker stopped, and ownership released. Publication failed, returned an unexpected result, or ran out of time. Recover publication from accepted outputs; do not regenerate."
     },
     "BudgetBeforePrepareBriefingWithPrior": {
       "Type": "Choice",
@@ -2509,6 +2667,28 @@
         }
       ],
       "Default": "WorkflowCleanupDeadlineExceeded"
+    },
+    "BudgetBeforePublishBriefing": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$$.State.EnteredTime",
+          "TimestampLessThanPath": "$.workflow_budget.work_deadline",
+          "Next": "PublishBriefing"
+        }
+      ],
+      "Default": "WorkflowWorkDeadlineExceeded"
+    },
+    "BudgetBeforePublishEpisode": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$$.State.EnteredTime",
+          "TimestampLessThanPath": "$.workflow_budget.cleanup_deadline",
+          "Next": "PublishEpisode"
+        }
+      ],
+      "Default": "PublicationFailedAfterCleanup"
     },
     "InitializeWorkflowBudget": {
       "Type": "Pass",
