@@ -1,0 +1,117 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Market Intelligence Podcast static website hosting
+
+Parameters:
+  StorageBucket:
+    Type: String
+    Default: mip-storage-340015815972-us-east-2
+    Description: Existing private bucket in this stack's AWS Region
+
+Resources:
+  WebsiteOriginAccess:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub "${AWS::StackName}-s3"
+        Description: Signed access to published website files
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  WebsiteDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Comment: Market Intelligence Podcast website
+        Enabled: true
+        DefaultRootObject: index.html
+        HttpVersion: http2
+        IPV6Enabled: true
+
+        Origins:
+          - Id: WebsiteFiles
+            DomainName: !Sub "${StorageBucket}.s3.${AWS::Region}.${AWS::URLSuffix}"
+            OriginPath: /published/site
+            OriginAccessControlId: !Ref WebsiteOriginAccess
+            S3OriginConfig:
+              OriginAccessIdentity: ""
+
+          - Id: PublishedContent
+            DomainName: !Sub "${StorageBucket}.s3.${AWS::Region}.${AWS::URLSuffix}"
+            OriginPath: /published
+            OriginAccessControlId: !Ref WebsiteOriginAccess
+            S3OriginConfig:
+              OriginAccessIdentity: ""
+
+        DefaultCacheBehavior:
+          TargetOriginId: WebsiteFiles
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods:
+            - GET
+            - HEAD
+          CachedMethods:
+            - GET
+            - HEAD
+          Compress: true
+          # Managed CachingDisabled: keep HTML fresh.
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+
+        CacheBehaviors:
+          - PathPattern: /content/*
+            TargetOriginId: PublishedContent
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods:
+              - GET
+              - HEAD
+            CachedMethods:
+              - GET
+              - HEAD
+            Compress: true
+            # Keep publication updates and removals fresh initially.
+            CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+
+          - PathPattern: /assets/*
+            TargetOriginId: WebsiteFiles
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods:
+              - GET
+              - HEAD
+            CachedMethods:
+              - GET
+              - HEAD
+            Compress: true
+            # Managed CachingOptimized for Vite's hashed JS/CSS files.
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+
+        ViewerCertificate:
+          CloudFrontDefaultCertificate: true
+
+  PublishedFilesPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref StorageBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AllowWebsiteDistributionReadPublishedFiles
+            Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource:
+              - !Sub "arn:${AWS::Partition}:s3:::${StorageBucket}/published/site/*"
+              - !Sub "arn:${AWS::Partition}:s3:::${StorageBucket}/published/content/*"
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub "arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${WebsiteDistribution}"
+
+Outputs:
+  WebsiteUrl:
+    Description: Public HTTPS website address
+    Value: !Sub "https://${WebsiteDistribution.DomainName}"
+
+  DistributionId:
+    Value: !Ref WebsiteDistribution
+
+  ManifestUrl:
+    Value: !Sub "https://${WebsiteDistribution.DomainName}/content/manifest.json"
