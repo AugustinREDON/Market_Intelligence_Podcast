@@ -6,6 +6,14 @@ from time import perf_counter
 
 def lambda_handler(event, context):
 
+    if event.get("action") in {"publish_briefing", "publish_episode"}:
+        from cloud.publication_service import publish_run
+
+        return publish_run(
+            action=event["action"],
+            run_id=event["run_id"],
+        )
+
     if event.get("action") in {
         "submit_audio_handoff",
         "retrieve_audio_handoff",

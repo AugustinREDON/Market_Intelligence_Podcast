@@ -23,6 +23,15 @@ CODE_FILES = [
     "cloud/audio_handoff.py",
     "cloud/audio_handoff_service.py",
     "cloud/audio_completion.py",
+    "cloud/briefing_metadata.py",
+    "cloud/prepare_publication.py",
+    "cloud/publication_storage.py",
+    "cloud/briefing_publication.py",
+    "cloud/publish_briefing.py",
+    "cloud/episode_publication.py",
+    "cloud/episode_storage.py",
+    "cloud/publish_episode.py",
+    "cloud/publication_service.py",
 ]
 
 PROMPT_FILES = [
