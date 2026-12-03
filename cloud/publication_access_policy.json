@@ -1,0 +1,18 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadWritePublishedPodcastContent",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/manifest.json",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/briefings/*",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/episodes/*"
+      ]
+    }
+  ]
+}
