@@ -1,0 +1,81 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Failure email notification infrastructure for the MIP pipeline.
+
+Parameters:
+  StateMachineArn:
+    Type: String
+    Default: arn:aws:states:us-east-2:340015815972:stateMachine:mip-text-pipeline
+    Description: Existing Standard workflow to monitor.
+
+Resources:
+  AlertTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: mip-pipeline-alerts
+
+  AlertTopicPolicy:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics:
+        - !Ref AlertTopic
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AllowEventBridgeNotifications
+            Effect: Allow
+            Principal:
+              Service: events.amazonaws.com
+            Action: sns:Publish
+            Resource: !Ref AlertTopic
+
+  PipelineFailureRule:
+    Type: AWS::Events::Rule
+    DependsOn: AlertTopicPolicy
+    Properties:
+      Name: mip-pipeline-failure-alert
+      Description: Notify when the MIP workflow fails, times out, or is aborted.
+      State: ENABLED
+      EventBusName: default
+      EventPattern:
+        source:
+          - aws.states
+        detail-type:
+          - Step Functions Execution Status Change
+        account:
+          - !Ref AWS::AccountId
+        region:
+          - !Ref AWS::Region
+        detail:
+          stateMachineArn:
+            - !Ref StateMachineArn
+          status:
+            - FAILED
+            - TIMED_OUT
+            - ABORTED
+      Targets:
+        - Id: PipelineAlertEmail
+          Arn: !Ref AlertTopic
+          InputTransformer:
+            InputPathsMap:
+              execution: $.detail.executionArn
+              name: $.detail.name
+              status: $.detail.status
+              time: $.time
+            InputTemplate: |
+              {
+                "project": "Market Intelligence Podcast",
+                "status": "<status>",
+                "execution_name": "<name>",
+                "execution_arn": "<execution>",
+                "event_time": "<time>",
+                "next_step": "Inspect execution failure and worker shutdown. For publication failures, recover from verified saved outputs.",
+                "recovery_guide": "cloud/monitoring/README.md"
+              }
+
+Outputs:
+  AlertTopicArn:
+    Description: Subscribe email recipients to this topic separately.
+    Value: !Ref AlertTopic
+
+  FailureRuleName:
+    Value: !Ref PipelineFailureRule
