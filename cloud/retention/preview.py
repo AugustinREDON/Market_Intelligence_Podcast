@@ -31,6 +31,15 @@ EPISODE_KEY = re.compile(
 )
 
 
+def object_record(item):
+    return {
+        "key": item["Key"],
+        "etag": item["ETag"],
+        "bytes": item["Size"],
+        "last_modified": item["LastModified"].isoformat(),
+    }
+
+
 def object_run_id(key):
     for pattern in (RUN_KEY, BRIEFING_KEY, EPISODE_KEY):
         match = pattern.fullmatch(key)
@@ -42,8 +51,8 @@ def object_run_id(key):
     return None
 
 
-def main():
-    baseline = json.loads(BASELINE.read_text(encoding="utf-8"))
+def build_plan(*, client, baseline, now=None):
+    """Compute a read-only plan using the supplied AWS client."""
     if (
         baseline.get("schema_version") != 1
         or baseline.get("bucket") != BUCKET
@@ -63,19 +72,11 @@ def main():
     ):
         raise ValueError("Unexpected protected run prefix")
 
-    now = datetime.now(timezone.utc)
+    now = now if now is not None else datetime.now(timezone.utc)
     today = now.astimezone(ZoneInfo("America/Toronto")).date()
     oldest_date = today - timedelta(days=13)
     minimum_object_age = now - timedelta(days=14)
 
-    session = boto3.Session(
-        profile_name="mip_generate_text",
-        region_name="us-east-2",
-    )
-    client = session.client(
-        "s3",
-        config=Config(retries={"total_max_attempts": 1}),
-    )
     storage = S3RunStorage(bucket=BUCKET, client=client)
 
     objects = {}
@@ -205,7 +206,13 @@ def main():
             "candidate_object_count": len(eligible),
         })
 
+    candidate_runs = {object_run_id(entry["key"]) for entry in candidates}
     report = {
+        "manifest_etag": response.get("ETag"),
+        "run_snapshots": {
+            run_id: [object_record(item) for item in grouped[run_id]]
+            for run_id in sorted(candidate_runs)
+        },
         "mode": "read_only_preview",
         "generated_at": now.isoformat(),
         "baseline_captured_at": baseline["captured_at"],
@@ -221,12 +228,27 @@ def main():
         "candidate_objects": candidates,
     }
 
+    return report
+
+
+def main():
+    baseline = json.loads(BASELINE.read_text(encoding="utf-8"))
+    session = boto3.Session(
+        profile_name="mip_generate_text",
+        region_name="us-east-2",
+    )
+    client = session.client(
+        "s3",
+        config=Config(retries={"total_max_attempts": 1}),
+    )
+    report = build_plan(client=client, baseline=baseline)
+
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
     summary = {
         key: value for key, value in report.items()
-        if key != "candidate_objects"
+        if key not in {"candidate_objects", "run_snapshots"}
     }
     print(json.dumps(summary, indent=2))
     print(f"Full preview: {OUTPUT}")

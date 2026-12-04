@@ -1,0 +1,9 @@
+{
+  "Arn": "arn:aws:lambda:us-east-2:340015815972:function:mip-retention-cleanup",
+  "RoleArn": "arn:aws:iam::340015815972:role/mip-scheduler-invoke-cleanup-role",
+  "RetryPolicy": {
+    "MaximumRetryAttempts": 0,
+    "MaximumEventAgeInSeconds": 300
+  },
+  "Input": "{\"dry_run\": false, \"confirm_deletion\": true}"
+}

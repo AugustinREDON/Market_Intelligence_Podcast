@@ -1,0 +1,127 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadInventoryAndVersioning",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket",
+        "s3:GetBucketVersioning"
+      ],
+      "Resource": "arn:aws:s3:::mip-storage-340015815972-us-east-2"
+    },
+    {
+      "Sid": "ReadRunAndPublicationEvidence",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": [
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/runs/*",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/*"
+      ]
+    },
+    {
+      "Sid": "CheckActivePipeline",
+      "Effect": "Allow",
+      "Action": "states:ListExecutions",
+      "Resource": "arn:aws:states:us-east-2:340015815972:stateMachine:mip-text-pipeline"
+    },
+    {
+      "Sid": "ConditionalCleanupOnly",
+      "Effect": "Allow",
+      "Action": "s3:DeleteObject",
+      "Resource": [
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/runs/????-??-??-???/*",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/briefings/briefing-????-??-??-???.md",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/episodes/????-??-??-???/*"
+      ],
+      "Condition": {
+        "Null": {
+          "s3:if-match": "false"
+        }
+      }
+    },
+    {
+      "Sid": "DenyHistoricalTestDeletion",
+      "Effect": "Deny",
+      "Action": "s3:DeleteObject",
+      "Resource": [
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/briefings/briefing-2026-10-25-997.md",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/briefings/briefing-2026-10-25-998.md",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/briefings/briefing-2026-10-25-999.md",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/briefings/briefing-2026-10-26-001.md",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/briefings/briefing-2026-10-27-001.md",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/briefings/briefing-2026-10-28-002.md",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/briefings/briefing-2026-10-28-901.md",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/briefings/briefing-2026-11-13-001.md",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/briefings/briefing-2026-11-14-001.md",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/briefings/briefing-2026-11-14-002.md",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/briefings/briefing-2026-11-14-003.md",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/briefings/briefing-2026-11-14-004.md",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/briefings/briefing-2026-12-01-002.md",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/briefings/briefing-2026-12-03-001.md",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/episodes/2026-10-25-997/*",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/episodes/2026-10-25-998/*",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/episodes/2026-10-25-999/*",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/episodes/2026-10-26-001/*",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/episodes/2026-10-27-001/*",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/episodes/2026-10-28-002/*",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/episodes/2026-10-28-901/*",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/episodes/2026-11-13-001/*",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/episodes/2026-11-14-001/*",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/episodes/2026-11-14-002/*",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/episodes/2026-11-14-003/*",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/episodes/2026-11-14-004/*",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/episodes/2026-12-03-001/*",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/published/content/episodes/2026-12-03-001/acf6c94f12a9418e802f6de43fb32a5b/episode-2026-12-03-001.mp3",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/runs/2026-10-25-997/*",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/runs/2026-10-25-998/*",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/runs/2026-10-25-999/*",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/runs/2026-10-26-001/*",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/runs/2026-10-27-001/*",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/runs/2026-10-28-002/*",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/runs/2026-10-28-901/*",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/runs/2026-11-13-001/*",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/runs/2026-11-14-001/*",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/runs/2026-11-14-002/*",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/runs/2026-11-14-003/*",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/runs/2026-11-14-004/*",
+        "arn:aws:s3:::mip-storage-340015815972-us-east-2/runs/2026-12-03-001/*"
+      ]
+    },
+    {
+      "Sid": "CreateLogs",
+      "Effect": "Allow",
+      "Action": "logs:CreateLogGroup",
+      "Resource": "arn:aws:logs:us-east-2:340015815972:*"
+    },
+    {
+      "Sid": "WriteCleanupLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": "arn:aws:logs:us-east-2:340015815972:log-group:/aws/lambda/mip-retention-cleanup:*"
+    },
+    {
+      "Sid": "ReadAndWriteCleanupLock",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject"
+      ],
+      "Resource": "arn:aws:s3:::mip-storage-340015815972-us-east-2/retention/control/cleanup-lock.json"
+    },
+    {
+      "Sid": "ReleaseOwnedCleanupLock",
+      "Effect": "Allow",
+      "Action": "s3:DeleteObject",
+      "Resource": "arn:aws:s3:::mip-storage-340015815972-us-east-2/retention/control/cleanup-lock.json",
+      "Condition": {
+        "Null": {
+          "s3:if-match": "false"
+        }
+      }
+    }
+  ]
+}
