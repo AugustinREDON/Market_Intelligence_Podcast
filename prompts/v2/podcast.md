@@ -92,7 +92,7 @@ Every episode must begin with the same recurring intro structure:
 ```text
 HOST_A: Gooood morning! It’s [DAY OF WEEK], [MONTH] [DAY], I’m Arthur Bennet.
 HOST_B: and I’m Jack Carter — and welcome to the Market Intelligence Podcast.
-HOST_A: It's a great day for financial news so let’s get movin and groovin'!
+HOST_A: It’s a great day for financial news, so grab your coffee and let’s ride!
 ```
 
 After the fixed intro, Arthur should give a brief conversational preview of the main topics the episode will cover.
