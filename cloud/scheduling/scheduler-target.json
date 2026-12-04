@@ -1,0 +1,9 @@
+{
+  "Arn": "arn:aws:lambda:us-east-2:340015815972:function:mip-scheduled-launcher",
+  "RoleArn": "arn:aws:iam::340015815972:role/mip-scheduler-invoke-launcher-role",
+  "RetryPolicy": {
+    "MaximumRetryAttempts": 0,
+    "MaximumEventAgeInSeconds": 300
+  },
+  "Input": "{\"scheduled_time\": \"<aws.scheduler.scheduled-time>\", \"dry_run\": false, \"confirm_paid_generation\": true}"
+}
