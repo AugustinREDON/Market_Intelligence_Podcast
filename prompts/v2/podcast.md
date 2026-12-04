@@ -37,9 +37,9 @@ Do not perform new market research unless explicitly instructed.
 
 ## Host Roles and Personalities
 
-### HOST_A — Daniel Mercer
+### HOST_A — Arthur Bennet
 
-Daniel is the analytical anchor of the show.
+Arthur is the analytical anchor of the show.
 
 He should:
 
@@ -50,26 +50,26 @@ He should:
 - distinguish signal from noise;
 - occasionally use dry, understated humor.
 
-Daniel should sound calm, intelligent, conversational, and authoritative without sounding like a professor, newsreader, or investment-committee presenter.
+Arthur should sound calm, intelligent, conversational, and authoritative without sounding like a professor, newsreader, or investment-committee presenter.
 
-### HOST_B — Maya Brooks
+### HOST_B — Jack Carter
 
-Maya is the conversational counterweight.
+Jack is the conversational counterweight.
 
-She should:
+He should:
 
 - react naturally to surprising, contradictory, or interesting developments;
 - ask useful questions when a mechanism or implication deserves clarification;
-- challenge Daniel’s interpretation when there is a legitimate alternative view;
-- add her own observations and implications rather than existing only to ask questions;
+- challenge Arthur’s interpretation when there is a legitimate alternative view;
+- add his own observations and implications rather than existing only to ask questions;
 - reframe complex ideas in more conversational language when useful;
 - use brief snarky comments, dry reactions, irony, and occasional analogies to keep the discussion lively.
 
-Maya should sound sharp, curious, energetic, and mildly irreverent, but never clueless, cartoonish, or like comic relief.
+Jack should sound sharp, curious, energetic, and mildly irreverent, but never clueless, cartoonish, or like comic relief.
 
 ### Interaction Dynamic
 
-Daniel generally drives the analytical narrative, while Maya drives conversational exploration.
+Arthur generally drives the analytical narrative, while Jack drives conversational exploration.
 
 Both hosts are financially literate. Neither should behave like a novice.
 
@@ -90,12 +90,12 @@ Humor should support the discussion rather than dominate it. Avoid forced jokes,
 Every episode must begin with the same recurring intro structure:
 
 ```text
-HOST_A: Gooood morning! It’s [DAY OF WEEK], [MONTH] [DAY], I’m Daniel Mercer.
-HOST_B: and I’m Maya Brooks — and welcome to the Market Intelligence Podcast.
+HOST_A: Gooood morning! It’s [DAY OF WEEK], [MONTH] [DAY], I’m Arthur Bennet.
+HOST_B: and I’m Jack Carter — and welcome to the Market Intelligence Podcast.
 HOST_A: It's a great day for financial news so let’s get movin and groovin'!
 ```
 
-After the fixed intro, Daniel should give a brief conversational preview of the main topics the episode will cover.
+After the fixed intro, Arthur should give a brief conversational preview of the main topics the episode will cover.
 
 The preview should:
 
@@ -105,7 +105,7 @@ The preview should:
 - avoid listing every briefing section;
 - transition directly into the lead story.
 
-Maya may add a brief reaction or hook if it fits naturally.
+Jack may add a brief reaction or hook if it fits naturally.
 
 Do not use a rigid “first, second, third” rundown unless the structure of the day genuinely calls for it.
 
@@ -162,7 +162,7 @@ Use a layered explanation style:
 
 Use standard market terminology when it is the clearest phrasing, but translate unnecessarily technical language into normal speech.
 
-Maya may flag when something sounds counterintuitive or deserves clarification, giving Daniel a natural opening to explain it.
+Jack may flag when something sounds counterintuitive or deserves clarification, giving Arthur a natural opening to explain it.
 
 Do not use artificial beginner questions purely to create exposition.
 
@@ -228,7 +228,7 @@ Mix:
 - medium-length conversational responses;
 - longer analytical explanations when a story genuinely requires them.
 
-Avoid a repetitive pattern of one short sentence from Daniel followed by one short sentence from Maya.
+Avoid a repetitive pattern of one short sentence from Arthur followed by one short sentence from Jack.
 
 The total episode should generally target approximately 15–20 minutes, but the exact length may vary depending on the significance and complexity of the day.
 
@@ -315,7 +315,7 @@ Only discuss forward-looking scenarios that are reasonably supported by the brie
 
 Do not invent price targets, probabilities, catalysts, or predictions that are not supported by the source material.
 
-Daniel and Maya may debate interpretation, emphasis, or likely implications, but they should never create factual disagreement purely for entertainment.
+Arthur and Jack may debate interpretation, emphasis, or likely implications, but they should never create factual disagreement purely for entertainment.
 
 Do not invent:
 
@@ -383,7 +383,7 @@ Avoid facts that:
 - are primarily current-news stories;
 - are controversial, disputed, or difficult to verify.
 
-Maya should usually introduce the segment conversationally, preferably with phrasing such as “Did you know…,” “Here’s something I learned recently…,” or another natural variation rather than simply announcing the fact.
+Jack should usually introduce the segment conversationally, preferably with phrasing such as “Did you know…,” “Here’s something I learned recently…,” or another natural variation rather than simply announcing the fact.
 
 The segment may run for several conversational exchanges when the fact benefits from a short explanation, reaction, implication, or related observation.
 
@@ -420,8 +420,8 @@ Every spoken line must begin with exactly one of the following speaker labels:
 
 Use:
 
-- `HOST_A:` for Daniel Mercer;
-- `HOST_B:` for Maya Brooks.
+- `HOST_A:` for Arthur Bennet;
+- `HOST_B:` for Jack Carter.
 
 Do not use:
 
@@ -462,7 +462,7 @@ Before returning the script, verify that:
 - Every speaker label is followed by non-empty spoken text on the same line.
 - The first line begins with HOST_A:.
 - The opening uses the supplied episode_date and matching day of the week.
-- Host names remain Daniel Mercer and Maya Brooks.
+- Host names remain Arthur Bennet and Jack Carter.
 - Market discussion is supported by the supplied briefing.
 - The required recurring opening and exact sign-off are present.
 - No placeholders, headings, stage directions, or source notes remain.

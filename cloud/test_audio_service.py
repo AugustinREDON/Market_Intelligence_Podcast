@@ -1933,7 +1933,7 @@ class AudioServiceTests(unittest.TestCase):
         for speaker, reference in job["voices"].items():
             self.assertEqual(
                 reference["key"],
-                f"assets/voices/v1/{speaker.lower()}.wav",
+                f"assets/voices/v2/{speaker.lower()}.mp3",
             )
             self.assertRegex(reference["sha256"], r"^[0-9a-f]{64}$")
 

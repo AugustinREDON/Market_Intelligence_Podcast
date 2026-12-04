@@ -24,19 +24,13 @@ EXECUTION_ARN_PREFIX = (
 
 VOICE_REFERENCES = {
     "HOST_A": {
-        "key": "assets/voices/v1/host_a.wav",
-        "sha256": (
-            "2de5ee15c37365fa550bab3d4ddd8dc496155"
-            "d2316401d387be2795d5a841313"
-        ),
+        "key": "assets/voices/v2/host_a.mp3",
+        "sha256": "376d1df2a112cc08d7f94eafbeefe4d461c3bbb42f5eba6ac953412cd7304039"
     },
     "HOST_B": {
-        "key": "assets/voices/v1/host_b.wav",
-        "sha256": (
-            "7147b74992842d22701c5c69a42b72b07a8"
-            "033e6a97e6e4f9a1fa86619486768"
-        ),
-    },
+        "key": "assets/voices/v2/host_b.mp3",
+        "sha256": "bdd1456cb8c63eafb52772c5518c9e33e42233f3d925d3b19626bb0067653ea5"
+    }
 }
 
 
