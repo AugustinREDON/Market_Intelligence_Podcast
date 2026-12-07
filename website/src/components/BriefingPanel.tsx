@@ -111,23 +111,62 @@ function briefingLabel(briefing: BriefingItem, tz: string) {
   return isoDay(briefing.publishedAt, tz) === isoDay(new Date().toISOString(), tz) ? 'Today\u2019s briefing' : 'Latest briefing';
 }
 
+function getBriefingTiming(blocks: BriefingBlock[] | null) {
+  const markdown = blocks?.find((block) => block.type === 'markdown');
+  if (!markdown || markdown.type !== 'markdown') return null;
+
+  const line = markdown.text.match(
+    /^.*Edition:[^\r\n]*As of:[^\r\n]*$/m,
+  )?.[0];
+
+  if (!line) return null;
+
+  const cutoff = line.match(
+    /As of:\s*(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2})(?::\d{2})?\s+([A-Z]{2,5})/,
+  );
+  const session = line.match(/\b(Pre-market|Post-market)\b/i)?.[0];
+
+  if (!cutoff || !session) return null;
+
+  return {
+    line,
+    date: cutoff[1],
+    time: cutoff[2],
+    zone: cutoff[3],
+    session,
+  };
+}
+
 /** Single plain-text metadata line for the refined (Forest homepage) panel. */
-function RefinedMeta({ briefing, tz, minutes }: { briefing: BriefingItem; tz: string; minutes: number | null }) {
-  const { time, zone, offset } = formatTimeParts(briefing.publishedAt, tz);
+function RefinedMeta({
+  briefing,
+  tz,
+  minutes,
+  blocks,
+}: {
+  briefing: BriefingItem;
+  tz: string;
+  minutes: number | null;
+  blocks: BriefingBlock[] | null;
+}) {
+  const timing = getBriefingTiming(blocks);
+  const published = formatTimeParts(briefing.publishedAt, tz);
+
   return (
     <p className="hb-meta">
-      <time dateTime={briefing.publishedAt} title={`${tz.replace(/_/g, ' ')} time`}>
-        {formatDate(briefing.publishedAt, tz)}, {time} {zone}
-        {offset && <span className="hb-meta-faint"> ({offset})</span>}
-      </time>
-      {minutes != null && (
+      {timing ? (
         <>
-          <span className="hb-sep" aria-hidden="true">
-            ·
-          </span>
-          <span>{minutes} min read</span>
+          {formatDate(`${timing.date}T12:00:00Z`, 'UTC')}
+          {' · '}As of {timing.time} {timing.zone}
+          {' · '}{timing.session}
+        </>
+      ) : (
+        <>
+          {formatDate(briefing.publishedAt, tz)}
+          {' · '}Published {published.time} {published.zone}
         </>
       )}
+      {minutes != null && <> · {minutes} min read</>}
     </p>
   );
 }
@@ -182,9 +221,19 @@ export function BriefingPanel({
             <h2 className="hb-title" id="latest-briefing-title">
               {briefing.title}
             </h2>
-            <RefinedMeta briefing={briefing} tz={tz} minutes={briefing.readingMinutes ?? (blocks ? readingMinutes(briefingWordCount(briefing, blocks)) : null)} />
+            <RefinedMeta
+              briefing={briefing}
+              tz={tz}
+              blocks={blocks}
+              minutes={
+                briefing.readingMinutes ??
+                (blocks ? readingMinutes(briefingWordCount(briefing, blocks)) : null)
+              }
+            />
           </header>
-          <p className="hb-recap">{briefing.recap || briefing.summary}</p>
+          {!expanded && (
+            <p className="hb-recap">{briefing.recap || briefing.summary}</p>
+          )}
         </>
       ) : (
         <>
@@ -259,7 +308,16 @@ export function BriefingPanel({
         )}
         {blocks ? (
           <div className="prose">
-            <BriefingBlocks blocks={blocks} idPrefix={briefing.editionId} />
+            <BriefingBlocks
+              blocks={blocks.map((block) => {
+                const timing = refined ? getBriefingTiming(blocks) : null;
+
+                return block.type === 'markdown' && timing
+                  ? { ...block, text: block.text.replace(timing.line, '') }
+                  : block;
+              })}
+              idPrefix={briefing.editionId}
+            />
               {!isMarkdown && (
                 <SourceList sources={briefing.sources} isSample={briefing.isSample} />
               )}

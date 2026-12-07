@@ -76,11 +76,11 @@ export const Back10 = ({ size, className }: P) => (
     </text>
   </svg>
 );
-export const Fwd30 = ({ size, className }: P) => (
+export const Fwd10 = ({ size, className }: P) => (
   <svg {...base(size, className)}>
     <path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4.5h-4.5" />
     <text x="12" y="15.5" fontSize="7.5" textAnchor="middle" fill="currentColor" stroke="none" fontFamily="inherit" fontWeight="600">
-      30
+      10
     </text>
   </svg>
 );

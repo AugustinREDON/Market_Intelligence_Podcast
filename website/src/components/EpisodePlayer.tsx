@@ -2,7 +2,7 @@ import { useId, type ReactNode } from 'react';
 import type { EpisodeItem } from '../content/types';
 import { formatBytes, formatDate, formatDuration, spokenDuration } from '../lib/format';
 import { PLAYBACK_RATES, useEpisodeState, usePlayer } from '../state/player';
-import { Back10, ChevronDown, DownloadIcon, Fwd30, MuteIcon, PauseIcon, PlayIcon, Spinner, VolumeIcon } from './Icons';
+import { Back10, ChevronDown, DownloadIcon, Fwd10, MuteIcon, PauseIcon, PlayIcon, Spinner, VolumeIcon } from './Icons';
 import { PubTime, Tag } from './ui';
 
 export const downloadName = (ep: EpisodeItem) => `market-intelligence-${ep.editionId}${ep.isDemoAudio ? '-demo' : ''}.mp3`;
@@ -64,13 +64,13 @@ export function Transport({ episode, compact = false, refined = false }: { episo
       <div className="transport-row">
         {!compact && (
           <button type="button" className="icon-btn" onClick={() => player.skip(-10)} disabled={!st.active} aria-label="Back 10 seconds">
-            <Back10 size={20} />
+            <Back10 size={26} />
           </button>
         )}
         <PlayButton episode={episode} size={compact ? 'md' : 'lg'} />
         {!compact && (
-          <button type="button" className="icon-btn" onClick={() => player.skip(30)} disabled={!st.active} aria-label="Forward 30 seconds">
-            <Fwd30 size={20} />
+          <button type="button" className="icon-btn" onClick={() => player.skip(10)} disabled={!st.active} aria-label="Forward 10 seconds">
+            <Fwd10 size={26} />
           </button>
         )}
         <div className="seek">

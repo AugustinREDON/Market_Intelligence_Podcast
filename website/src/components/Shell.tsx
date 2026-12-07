@@ -16,8 +16,7 @@ export function Wordmark() {
         aria-hidden="true"
       />
       <span className="wm-text" aria-hidden="true">
-        <span className="wm-main">Market Intelligence</span>
-        <span className="wm-sub">Podcast</span>
+        <span className="wm-main">Market Intelligence Podcast</span>
       </span>
     </a>
   );
