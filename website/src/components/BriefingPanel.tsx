@@ -231,9 +231,7 @@ export function BriefingPanel({
               }
             />
           </header>
-          {!expanded && (
-            <p className="hb-recap">{briefing.recap || briefing.summary}</p>
-          )}
+          <p className="hb-recap">{briefing.recap || briefing.summary}</p>
         </>
       ) : (
         <>
@@ -309,6 +307,7 @@ export function BriefingPanel({
         {blocks ? (
           <div className="prose">
             <BriefingBlocks
+              hideExecutiveSummary
               blocks={blocks.map((block) => {
                 const timing = refined ? getBriefingTiming(blocks) : null;
 

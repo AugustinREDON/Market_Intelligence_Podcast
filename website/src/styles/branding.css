@@ -1191,3 +1191,10 @@
 :root[data-theme='mip'] .article-foot {
   border-top: 0;
 }
+
+/* The expanded dashboard already has a divider above its first section. */
+:root[data-theme='mip'] .briefing.is-refined .prose .markdown-briefing > h2:first-of-type {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}

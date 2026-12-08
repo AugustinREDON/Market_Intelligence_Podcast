@@ -169,14 +169,58 @@ function remarkCategoryDividers() {
   };
 }
 
-function MarkdownBriefing({ text }: { text: string }) {
+/** Skip this section in the dashboard while preserving source definitions. */
+function remarkHideExecutiveSummary() {
+  return (tree: CategoryMarkdownNode) => {
+    const textOf = (node: CategoryMarkdownNode): string =>
+      node.value ?? node.children?.map(textOf).join('') ?? '';
+
+    let skippedDepth: number | null = null;
+
+    tree.children = (tree.children ?? []).filter((node) => {
+      if (node.type === 'heading') {
+        const depth = node.depth ?? 2;
+
+        if (skippedDepth !== null && depth <= skippedDepth) {
+          skippedDepth = null;
+        }
+
+        if (
+          skippedDepth === null &&
+          textOf(node).trim().toLowerCase() === 'executive summary'
+        ) {
+          skippedDepth = depth;
+          return false;
+        }
+      }
+
+      return (
+        skippedDepth === null ||
+        node.type === 'definition' ||
+        node.type === 'footnoteDefinition'
+      );
+    });
+  };
+}
+
+function MarkdownBriefing({
+  text,
+  hideExecutiveSummary = false,
+}: {
+  text: string;
+  hideExecutiveSummary?: boolean;
+}) {
   const instanceId = useId().replace(/:/g, '');
   const footnotePrefix = `briefing-${instanceId}-`;
 
   return (
     <div className="markdown-briefing">
       <Markdown
-        remarkPlugins={[remarkGfm, remarkCategoryDividers]}
+        remarkPlugins={[
+          remarkGfm,
+          remarkCategoryDividers,
+          ...(hideExecutiveSummary ? [remarkHideExecutiveSummary] : []),
+        ]}
         remarkRehypeOptions={{
           footnoteLabel: 'Sources',
           clobberPrefix: footnotePrefix,
@@ -310,13 +354,27 @@ function MarkdownBriefing({ text }: { text: string }) {
   );
 }
 
-export function BriefingBlocks({ blocks, idPrefix }: { blocks: BriefingBlock[]; idPrefix: string }) {
+export function BriefingBlocks({
+  blocks,
+  idPrefix,
+  hideExecutiveSummary = false,
+}: {
+  blocks: BriefingBlock[];
+  idPrefix: string;
+  hideExecutiveSummary?: boolean;
+}) {
   return (
     <>
       {blocks.map((b, i) => {
         switch (b.type) {
           case 'markdown':
-            return <MarkdownBriefing key={i} text={b.text} />;
+            return (
+              <MarkdownBriefing
+                key={i}
+                text={b.text}
+                hideExecutiveSummary={hideExecutiveSummary}
+              />
+            );
           case 'heading':
             return (
               <h3 key={i} id={`${idPrefix}-${slug(b.text)}`} className="prose-h">
