@@ -231,7 +231,8 @@ Use the following order:
 6. Individual stories organized within the coverage framework below.
 7. Key Upcoming Catalysts.
 8. What Investors Should Watch Next.
-9. Sources.
+9. Fun Fact of the Day.
+10. Sources.
 
 Do not number the reader-facing headings.
 
@@ -292,7 +293,11 @@ Avoid turning the summary into an inventory of every story or repeating its word
 
 Use the heading "Market Snapshot".
 
-Provide one compact Markdown table with these columns:
+Provide two compact Markdown tables, introduced by the H3 headings below.
+
+#### Markets & Macro
+
+Use these columns:
 
 | Market / Asset | Level / Price | Change | Context |
 |---|---:|---:|---|
@@ -301,12 +306,36 @@ Include a selective mix of:
 
 - core U.S. equity benchmarks;
 - relevant global equity benchmarks;
-- the most consequential individual stock or sector movers;
-- other assets when their movement materially helps explain the edition.
+- index funds or sector ETFs when their exposure is relevant;
+- commodities, currencies, Treasury yields, or other assets that help explain the edition;
+- inflation, policy rates, or other economic indicators when relevant to the day's developments.
 
-Prefer broad indices for the general market picture. Include index funds or ETFs when their particular exposure or performance is relevant. Avoid duplicating an index and its tracking fund without a useful reason.
+Prefer broad indices for the general market picture. Avoid duplicating an index and its tracking fund without a useful reason. Reserve individual company stocks for the second table.
 
-Keep the table selective, generally six to ten rows. Use fewer rows when reliable evidence or meaningful developments do not justify more.
+Keep this table selective, generally six to ten rows. Use fewer when reliable evidence or meaningful developments do not justify more.
+
+Use the Context column for a brief explanation or material timing qualification.
+
+For economic indicators, identify the reference period. Distinguish the latest published reading from a current market quote. Include these indicators when useful rather than repeating unchanged macro data every day.
+
+#### Notable Stock Movers
+
+Use exactly these three columns:
+
+| Stock (Ticker) | Price | Change |
+|---|---:|---:|
+
+Select generally three to six individual stocks with the most significant and investment-relevant verified moves in the session being reported.
+
+Consider both gainers and decliners. Prioritize meaningful moves tied to earnings, guidance, deals, regulation, or other material developments. Do not select stocks solely because they have the largest percentage changes or fill the table with obscure, thinly traded names.
+
+Include the company name and ticker together in the first column. Show the latest verified stock price available at or before the research cutoff, with its currency clear.
+
+Keep the table concise. Explain the reasons for these moves in the relevant stories or Market & Business Radar. If a selected stock is not covered elsewhere, add a brief explanation immediately beneath the table.
+
+Use fewer rows when warranted. If no relevant stock moves can be reliably verified, state that briefly instead of inventing entries.
+
+#### Rules for Both Tables
 
 For directional changes, use:
 
@@ -314,21 +343,21 @@ For directional changes, use:
 - ▼ followed by the signed numerical change for decreases;
 - — followed by 0.00% or the appropriate zero-change unit for verified unchanged values.
 
-Use plain Unicode symbols, not emoji.
+Use plain Unicode symbols, not emoji. The symbols describe direction only, not whether a move is beneficial or adverse.
 
-The symbols describe direction only, not whether a move is beneficial or adverse. Never assign a direction to missing or unverified data.
+Use percentage changes for stock prices and indices where appropriate. Express yield and interest-rate changes in basis points. Distinguish percentage changes from percentage-point changes in economic indicators.
 
-Use percentage changes for prices and indices where appropriate. Express yield changes in basis points and distinguish them clearly from percentage changes.
+State the observation window and comparison basis in a compact note beneath each table. Shared notes may cover rows with the same basis; identify exceptions beside the affected figures.
 
-State the comparison basis and observation window. A shared note may cover rows with the same basis; identify exceptions in the relevant row.
+Distinguish prior-session closes, current-session observations, futures, pre-market, and after-hours prices. For pre-market editions, use verified pre-market stock prices and moves when available; otherwise clearly label prior-session closing figures. Never combine a price from one session with a change from another.
 
-Distinguish regular-session closes, prior-session closes, futures, intraday observations, and after-hours observations. Do not imply that different markets were observed simultaneously.
+Do not imply that different markets were observed simultaneously or that an earlier observation is current at the research cutoff.
 
-For notable movers, use the Context column to give a brief verified explanation. Add source footnote references in the relevant row or in clearly mapped notes immediately beneath the table. Keep observation windows, comparison bases, and material qualifications beside the figures they qualify.
+Add source footnote references in the relevant rows or clearly mapped notes immediately beneath each table. Keep material timing qualifications close to the figures they qualify.
 
-Use an em dash for an unavailable level or change only when the remaining verified information warrants including the row. Never interpret missing data as unchanged or infer an arrow from the story's tone.
+Use an em dash for an unavailable level or change only when the remaining verified information warrants including the row. Never interpret missing data as unchanged or infer direction from the story's tone.
 
-Do not estimate, invent, or fill gaps merely to complete the table.
+Do not estimate, invent, or fill gaps merely to complete either table.
 
 ### Stories and Coverage Framework
 
@@ -380,9 +409,29 @@ Apply the Analysis Framework within each significant story, using natural paragr
 
 Use Markdown H3 subheadings within a story only when needed for a longer or more complex analysis. Avoid excessive nesting.
 
+### Fun Fact of the Day
+
+Near the end of the briefing, immediately before Sources, include an H2 heading "Fun Fact of the Day".
+
+Research and verify one interesting fact, supported by a reliable source and a standard Markdown footnote reference. This section also supplies the podcast's closing fun fact.
+
+Write approximately 60–100 words explaining the fact and the detail that makes it surprising or worth sharing.
+
+The fact does not need to relate to markets or the day's stories. Explore science, history, geography, technology, economics, business, language, culture, nature, engineering, and everyday systems.
+
+Prefer a specific, surprising discovery with a clear explanation over a familiar trivia claim. Vary the subject matter rather than repeatedly selecting facts from the same area.
+
+Avoid generic fun-fact lists, widely recycled trivia, disputed claims, unsupported origin stories, and facts that are interesting only because they are obscure.
+
+Research the fact explicitly during this run. Preserve qualifications needed for accuracy, and do not embellish the evidence.
+
+If recent fun facts are supplied in the run inputs, avoid repeating either the same fact or a lightly reworded version of it. Do not claim to have checked previous selections when no history is supplied.
+
+If no suitable fact can be verified, omit the section rather than inventing one.
+
 ### Supporting Sections and Tables
 
-Use unnumbered Markdown H2 headings for Executive Summary, Market Snapshot, Market & Business Radar, Key Upcoming Catalysts, What Investors Should Watch Next, and Sources.
+Use unnumbered Markdown H2 headings for Executive Summary, Market Snapshot, Market & Business Radar, Key Upcoming Catalysts, What Investors Should Watch Next, Fun Fact of the Day and Sources.
 
 For Key Upcoming Catalysts, use a concise table covering important events over the next one to two weeks. Include the date, time and timezone when verified, the event, and what matters about it.
 
