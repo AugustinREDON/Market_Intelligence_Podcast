@@ -36,7 +36,7 @@ CODE_FILES = [
 
 PROMPT_FILES = [
     f"prompts/{version}/{name}.md"
-    for version in ("v1", "v2")
+    for version in ("v1", "v2", "v3") #Add new prompt versions here
     for name in ("briefing", "podcast")
 ]
 

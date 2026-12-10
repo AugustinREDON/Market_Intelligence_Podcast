@@ -48,7 +48,7 @@ def build_run_context(scheduled_time):
         "episode_date": episode_date,
         "as_of_timestamp": local.isoformat(timespec="seconds"),
         "timezone": TIMEZONE,
-        "prompt_version": "v2",
+        "prompt_version": "v3", #Change here for new prompt version
     }
 
 

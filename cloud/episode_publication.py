@@ -14,8 +14,8 @@ def prepare_episode_manifest(
 ):
     """Return candidate manifest and removed edition IDs. No storage calls."""
     validate_run_context(context)
-    if context["prompt_version"] != "v2":
-        raise ValueError("Website publication currently requires v2")
+    if context["prompt_version"] not in {"v2", "v3"}: #change here for new prompt version
+        raise ValueError("Website publication requires v2 or v3")
 
     now = datetime.fromisoformat(published_at)
     if now.utcoffset() is None:

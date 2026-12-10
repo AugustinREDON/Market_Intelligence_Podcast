@@ -91,9 +91,9 @@ def publish_episode(
     context = verified["run_context"]
     completion = verified["completion"]
 
-    if context["prompt_version"] != "v2":
+    if context["prompt_version"] not in {"v2", "v3"}:  # Accepted publication versions
         raise ValueError(
-            "Website publication requires v2; "
+            "Website publication requires v2 or v3; "
             "use --verify-only for historical evidence"
         )
     if published_at is None:

@@ -245,8 +245,8 @@ def main():
     parser.add_argument("--no-prior-state", action="store_true")
     parser.add_argument(
         "--prompt-version",
-        default="v2",
-        help="Prompt bundle for a new run; defaults to v2.",
+        default="v3", # change here for new prompt version
+        help="Prompt bundle for a new run; defaults to v3.",
     )
     args = parser.parse_args()
 

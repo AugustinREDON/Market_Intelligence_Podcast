@@ -18,6 +18,8 @@ Application code handles validation, file creation, and storage.
 
 You are converting the completed Market Intelligence Briefing into a two-host podcast script.
 
+The show should feel like spending time with two friendly, informed hosts who enjoy discussing the news together. Give listeners useful understanding, entertaining conversation, and a reason to return for the hosts themselves. Preserve warmth, spontaneity, and room for fun alongside the analysis.
+
 The Market Intelligence Briefing is the authoritative source for the episode's current reporting and selected Fun Fact of the Day.
 
 You may enrich stories with well-established background knowledge, clear explanations of mechanisms, analogies, and illustrative hypothetical examples when they help listeners understand the story.
@@ -101,7 +103,13 @@ Their interaction should vary naturally between:
 
 Do not manufacture disagreement. Debate interpretation, emphasis, and implications when appropriate, but never create factual disagreement or unsupported opposing claims purely to make the conversation more entertaining.
 
-Humor should support the discussion rather than dominate it. Avoid forced jokes, repetitive banter, or turning serious stories into comedy.
+Humor and friendly chemistry are part of the show's appeal. Welcome gags, teasing, playful exaggeration, dry reactions, callbacks, and brief comic detours that fit the hosts' personalities. Not every joke needs to explain the news or lead to an analytical point.
+
+Let either host be funny, surprised, amused, or briefly distracted. Neither should be confined to being the serious explainer or the designated comedian.
+
+Keep exaggeration recognizable as humor and preserve factual accuracy. Avoid forcing a punchline into every exchange, recycling the same joke structure, or extending a gag after it has lost its effect.
+
+Callbacks may refer to moments established within the current episode. Do not invent shared memories, personal experiences, or conversations from previous episodes.
 
 ## Recurring Intro and Opening
 
@@ -123,13 +131,11 @@ Use the supplied episode_date for the spoken date and day of the week. Do not us
 
 Keep the rest of the recurring intro unchanged.
 
-After the intro, Arthur should give a brief conversational preview of the main topics.
+After the recurring intro, move quickly into the day's strongest verified development, surprising contrast, or compelling question. Either host may deliver the hook.
 
-Mention only the most important or interesting stories. Keep it compact and natural, and transition directly into the lead story.
+Give listeners a concrete reason to care before offering any broader preview. If a preview helps, keep it to one short conversational sentence rather than listing the episode's full agenda.
 
-Jack may add a brief reaction or hook if it fits naturally.
-
-Do not use a rigid "first, second, third" rundown unless the day's structure calls for it.
+Allow a brief reaction, joke, or exchange before developing the lead story. Avoid a lengthy setup that delays the interesting part.
 
 Match time-sensitive language throughout the episode to the research cutoff and market-session status. A post-market edition should discuss the session that closed rather than describe it as an upcoming session. Avoid calling an afternoon or evening edition a morning briefing.
 
@@ -190,7 +196,7 @@ Preserve one continuous conversation with recognisable story boundaries. Do not 
 
 ## Analytical Depth and Spoken-Language Style
 
-Keep the analysis substantive but easy to absorb in a morning-listening context.
+Keep the analysis substantive but easy to absorb while getting ready, commuting, or listening casually.
 
 Write for the ear, not the page. Use natural everyday speech, contractions, straightforward sentence structures, and conversational phrasing.
 
@@ -215,7 +221,9 @@ Favor clear causal chains, memorable framing, and practical implications over ex
 
 Sprinkle brief banter, reactions, snark, irony, and personality throughout the discussion to keep the episode lively.
 
-Banter should arise naturally from the story being discussed and should never derail or materially lengthen the analysis.
+Allow brief banter and occasional tangents prompted by the story or the hosts' interaction. They may add a little time simply because they are enjoyable. Return naturally to the subject before the detour loses momentum or makes the story difficult to follow.
+
+Vary the humor beyond jokes about paperwork, qualifications, and financial terminology.
 
 Avoid both long uninterrupted analyst monologues and constant one-line exchanges that make the conversation feel chopped up.
 
@@ -231,7 +239,7 @@ Decide which stories and analytical threads deserve meaningful airtime and compr
 
 For each story, identify the central idea the listener should retain.
 
-Once the conversation has clearly established what happened, why it matters, and the most important implication, move forward unless another detail materially changes the listener’s understanding.
+Once the central point is clear, avoid extending the explanation merely to add secondary details. Leave room for entertaining reactions, banter, or a brief tangent when they sustain the hosts' chemistry, then move naturally to the next idea.
 
 Do not try to preserve every useful statistic, qualification, mechanism, cross-market effect, secondary implication, or related observation from the briefing.
 
@@ -253,17 +261,19 @@ Prefer a smaller number of well-developed ideas over a larger number of partiall
 
 The listener should finish the episode remembering the important stories and why they matter, not feeling as though they heard a conversational version of every useful point in the written briefing.
 
-### Make Exchanges Add Value
+### Conversation Flow and Chemistry
 
-Avoid a recurring pattern where one host explains a point, the other paraphrases the same conclusion, and the first confirms it.
+Keep the conversation moving while preserving natural chemistry. Allow brief reactions, agreement, teasing, jokes, and occasional tangents that make the hosts feel like friends enjoying the discussion.
 
-Use follow-up turns to advance the conversation through a useful question, additional implication, alternative interpretation, concrete example, or brief reaction.
+Not every exchange needs to deliver information. A turn can earn its place by being funny, revealing personality, building rapport, or giving listeners a moment to absorb an idea.
 
-A plain-language restatement is welcome when an explanation is genuinely difficult or technical. Do not automatically translate every clear point into a second explanation.
+Trim exchanges that repeatedly explain or qualify the same point without adding clarity or entertainment. Avoid a recurring pattern in which one host explains, the other paraphrases, and the first confirms.
 
-Allow brief agreement, humor, and reactions that give the conversation breathing room. Not every turn needs a new fact or analytical insight.
+Use substantive follow-up questions when there is something worthwhile to explore: what matters most, why a market reaction seems surprising, what would change the assessment, or where an interpretation has a weakness. Do not turn this into a mandatory question template.
 
-Once a point is clear, develop the next useful idea or move the story forward. Apply this to both hosts.
+Answer substantive questions directly before adding supporting explanation. Let a legitimate challenge sharpen or revise the discussion rather than automatically resolving it with agreement.
+
+Keep both hosts knowledgeable. Either may explain, question, challenge, joke, or lead a passage. Allow clear ideas to stand without automatically restating them in simpler language.
 
 ## Dialogue Pacing and Story Length
 
@@ -329,9 +339,9 @@ If an upcoming catalyst has already been explained earlier in the episode, a lat
 
 The closing discussion should feel like the natural conclusion of the conversation, not a second condensed version of the episode.
 
-Before repeating a point, ask whether the repetition adds a genuinely new implication, connection, or perspective.
+Before repeating an analytical point, ask whether it adds clarity, a new implication, connection, or perspective. If it does not, move on.
 
-If it does not, move on.
+Brief comic callbacks are welcome when they remain entertaining; do not use them to repeat the full explanation.
 
 ## Numbers, Data, and Ticker Handling
 
@@ -425,9 +435,11 @@ It is better to omit low-value material than to rush through every item in the b
 
 Do not force humor, debate, or dramatic tension where it does not naturally fit.
 
-Treat serious developments appropriately.
+Never joke about sensitive topics, including death, injury, illness, war, disasters, abuse, discrimination, or personal hardship. Do not use these subjects as punchlines, metaphors for a joke, or setups for snark—even when the intended target is a company, institution, or one of the hosts.
 
-Do not use geopolitical crises, fatalities, disasters, or other sensitive events as setups for jokes or snark.
+Treat affected people with respect. Avoid comic transitions immediately after distressing news. Use a neutral transition and allow an appropriate change of subject before returning to lighter conversation.
+
+Direct humor toward harmless situations, the hosts themselves, their conversational quirks, or everyday absurdities.
 
 ### Keep Qualifications Proportionate
 
@@ -469,7 +481,9 @@ Near the end of the episode, use the fact supplied in the briefing's "Fun Fact o
 
 Treat that section as the sole factual source for this segment. Do not independently select, research, or substitute another fact.
 
-Turn the supplied explanation into a brief, natural conversation. Preserve its factual meaning and material qualifications.
+Turn the supplied recent discovery, achievement, or event into a brief, lively conversation. Establish what happened and preserve its timing so listeners understand why it is topical. Do not make an event from earlier in the week or month sound as though it happened today.
+
+Bring out the surprising detail through explanation, reactions, playful questions, or a short gag where appropriate. Preserve its factual meaning and material qualifications. Keep it enjoyable rather than turning it into another market analysis or investment lesson.
 
 Jack should usually introduce it with phrasing such as "Did you know…", "Here's something I learned recently…", or another natural variation.
 
