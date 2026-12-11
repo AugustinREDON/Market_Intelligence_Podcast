@@ -213,54 +213,60 @@ useEffect(() => {
       }}
     >
       <div className="expanded-player-content">
-        <header className="expanded-player-header">
-          <span className="eyebrow">Episode player</span>
+        <div className="expanded-player-first-screen">
+          <header className="expanded-player-header">
+            <span className="eyebrow">Currently Listening</span>
 
-          <button
-            type="button"
-            className="icon-btn"
-            aria-label="Close player"
-            autoFocus
-            onClick={() => dialogRef.current?.close()}
-          >
-            <ChevronDown size={24} />
-          </button>
-        </header>
+            <button
+              type="button"
+              className="icon-btn"
+              aria-label="Close player"
+              autoFocus
+              onClick={() => dialogRef.current?.close()}
+            >
+              <ChevronDown size={24} />
+            </button>
+          </header>
 
-        <div className="expanded-player-body">
-          <div className="expanded-player-art" aria-hidden="true">
-            <span>Market Intelligence Podcast</span>
-          </div>
+          <div className="expanded-player-body">
+            <div className="expanded-player-art" aria-hidden="true">
+              <span>Market Intelligence Podcast</span>
+            </div>
 
-          <p className="expanded-player-brand">
-            Market Intelligence Podcast
-          </p>
+            <p className="expanded-player-brand">
+              Market Intelligence Podcast
+            </p>
 
             <h2
-            ref={titleRef}
-            id={titleId}
-            className={`expanded-player-title nowbar-title${
+              ref={titleRef}
+              id={titleId}
+              className={`expanded-player-title nowbar-title${
                 titleDistance > 0 ? ' is-scrolling' : ''
-            }`}
-            title={episode.title}
-            style={{
+              }`}
+              title={episode.title}
+              style={{
                 ['--title-scroll' as string]: `-${titleDistance}px`,
                 ['--title-duration' as string]:
-                `${Math.max(8, titleDistance / 25 + 4)}s`,
-            }}
+                  `${Math.max(8, titleDistance / 25 + 4)}s`,
+              }}
             >
-            <span ref={titleTextRef} className="nowbar-title-text">
+              <span ref={titleTextRef} className="nowbar-title-text">
                 {episode.title}
-            </span>
+              </span>
             </h2>
 
-          <p className="expanded-player-date">
-            <time dateTime={episode.publishedAt}>
-              {formatDate(episode.publishedAt, tz)}
-            </time>
-          </p>
+            <p className="expanded-player-date">
+              <time dateTime={episode.publishedAt}>
+                {formatDate(episode.publishedAt, tz)}
+              </time>
+            </p>
 
-          <Transport episode={episode} />
+            <Transport episode={episode} controls="primary" />
+          </div>
+        </div>
+
+        <div className="expanded-player-extras">
+          <Transport episode={episode} controls="secondary" />
 
           <div className="player-actions">
             <DownloadLink episode={episode} />

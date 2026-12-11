@@ -52,7 +52,17 @@ export function PlayButton({ episode, size = 'md' }: { episode: EpisodeItem; siz
   );
 }
 
-export function Transport({ episode, compact = false, refined = false }: { episode: EpisodeItem; compact?: boolean; refined?: boolean }) {
+export function Transport({
+  episode,
+  compact = false,
+  refined = false,
+  controls = 'all',
+}: {
+  episode: EpisodeItem;
+  compact?: boolean;
+  refined?: boolean;
+  controls?: 'all' | 'primary' | 'secondary';
+}) {
   const player = usePlayer();
   const st = useEpisodeState(episode);
   const id = useId();
@@ -61,96 +71,144 @@ export function Transport({ episode, compact = false, refined = false }: { episo
 
   return (
     <div className={`transport ${compact ? 'is-compact' : ''}`}>
-      <div className="transport-row">
-        {!compact && (
-          <button type="button" className="icon-btn" onClick={() => player.skip(-10)} disabled={!st.active} aria-label="Back 10 seconds">
-            <Back10 size={26} />
-          </button>
-        )}
-        <PlayButton episode={episode} size={compact ? 'md' : 'lg'} />
-        {!compact && (
-          <button type="button" className="icon-btn" onClick={() => player.skip(10)} disabled={!st.active} aria-label="Forward 10 seconds">
-            <Fwd10 size={26} />
-          </button>
-        )}
-        <div className="seek">
-          <label htmlFor={`${id}-seek`} className="sr-only">
-            Seek
-          </label>
-          <input
-            id={`${id}-seek`}
-            type="range"
-            className="range"
-            min={0}
-            max={Math.max(1, Math.floor(dur))}
-            step={1}
-            value={Math.floor(st.currentTime)}
-            style={{ ['--pct' as string]: `${pct}%` }}
-            onChange={(e) => player.seek(episode, Number(e.currentTarget.value))}
-            aria-valuetext={`${spokenDuration(st.currentTime)} of ${spokenDuration(dur)}`}
-            data-testid="input-seek"
-          />
-          <div className="seek-times mono" aria-hidden="true">
-            <span data-testid="text-elapsed">{formatDuration(st.currentTime)}</span>
-            <span>{formatDuration(dur)}</span>
-          </div>
-        </div>
-      </div>
-
-      <div className="transport-row transport-secondary">
-        <label className="speed">
-          <span className="sr-only">Playback speed</span>
-          <span aria-hidden="true" className="faint">
-            Speed
-          </span>
-          <select
-            className="select select-sm mono"
-            value={String(st.rate)}
-            onChange={(e) => player.setRate(Number(e.currentTarget.value))}
-            data-testid="select-speed"
-          >
-            {PLAYBACK_RATES.map((r) => (
-              <option key={r} value={String(r)}>
-                {r}×
-              </option>
-            ))}
-          </select>
-        </label>
-        {player.volumeSupported && !compact && (
-          <div className="volume">
+      {controls !== 'secondary' && (
+        <div className="transport-row">
+          {!compact && (
             <button
               type="button"
-              className="icon-btn icon-btn-sm"
-              onClick={player.toggleMute}
-              aria-label={st.muted ? 'Unmute' : 'Mute'}
-              aria-pressed={st.muted ? 'true' : 'false'}
-              data-testid="button-mute"
+              className="icon-btn"
+              onClick={() => player.skip(-10)}
+              disabled={!st.active}
+              aria-label="Back 10 seconds"
             >
-              {st.muted || st.volume === 0 ? <MuteIcon size={16} /> : <VolumeIcon size={16} />}
+              <Back10 size={26} />
             </button>
-            <label htmlFor={`${id}-vol`} className="sr-only">
-              Volume
+          )}
+
+          <PlayButton episode={episode} size={compact ? 'md' : 'lg'} />
+
+          {!compact && (
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={() => player.skip(10)}
+              disabled={!st.active}
+              aria-label="Forward 10 seconds"
+            >
+              <Fwd10 size={26} />
+            </button>
+          )}
+
+          <div className="seek">
+            <label htmlFor={`${id}-seek`} className="sr-only">
+              Seek
             </label>
+
             <input
-              id={`${id}-vol`}
+              id={`${id}-seek`}
               type="range"
-              className="range range-sm"
+              className="range"
               min={0}
-              max={1}
-              step={0.05}
-              value={st.muted ? 0 : st.volume}
-              style={{ ['--pct' as string]: `${(st.muted ? 0 : st.volume) * 100}%` }}
-              onChange={(e) => player.setVolume(Number(e.currentTarget.value))}
-              aria-valuetext={`${Math.round((st.muted ? 0 : st.volume) * 100)}%`}
-              data-testid="input-volume"
+              max={Math.max(1, Math.floor(dur))}
+              step={1}
+              value={Math.floor(st.currentTime)}
+              style={{ ['--pct' as string]: `${pct}%` }}
+              onChange={(e) =>
+                player.seek(episode, Number(e.currentTarget.value))
+              }
+              aria-valuetext={`${spokenDuration(st.currentTime)} of ${spokenDuration(dur)}`}
+              data-testid="input-seek"
             />
+
+            <div className="seek-times mono" aria-hidden="true">
+              <span data-testid="text-elapsed">
+                {formatDuration(st.currentTime)}
+              </span>
+              <span>{formatDuration(dur)}</span>
+            </div>
           </div>
-        )}
-        {compact && (
-          <DownloadLink episode={episode} className="btn btn-ghost btn-sm" label={refined ? 'Download MP3' : 'MP3'} />
-        )}
-      </div>
-      {st.error && (
+        </div>
+      )}
+
+      {controls !== 'primary' && (
+        <div className="transport-row transport-secondary">
+          <label className="speed">
+            <span className="sr-only">Playback speed</span>
+            <span aria-hidden="true" className="faint">
+              Speed
+            </span>
+
+            <select
+              className="select select-sm mono"
+              value={String(st.rate)}
+              onChange={(e) =>
+                player.setRate(Number(e.currentTarget.value))
+              }
+              data-testid="select-speed"
+            >
+              {PLAYBACK_RATES.map((r) => (
+                <option key={r} value={String(r)}>
+                  {r}×
+                </option>
+              ))}
+            </select>
+          </label>
+
+          {player.volumeSupported && !compact && (
+            <div className="volume">
+              <button
+                type="button"
+                className="icon-btn icon-btn-sm"
+                onClick={player.toggleMute}
+                aria-label={st.muted ? 'Unmute' : 'Mute'}
+                aria-pressed={st.muted ? 'true' : 'false'}
+                data-testid="button-mute"
+              >
+                {st.muted || st.volume === 0 ? (
+                  <MuteIcon size={16} />
+                ) : (
+                  <VolumeIcon size={16} />
+                )}
+              </button>
+
+              <label htmlFor={`${id}-vol`} className="sr-only">
+                Volume
+              </label>
+
+              <input
+                id={`${id}-vol`}
+                type="range"
+                className="range range-sm"
+                min={0}
+                max={1}
+                step={0.05}
+                value={st.muted ? 0 : st.volume}
+                style={{
+                  ['--pct' as string]:
+                    `${(st.muted ? 0 : st.volume) * 100}%`,
+                }}
+                onChange={(e) =>
+                  player.setVolume(Number(e.currentTarget.value))
+                }
+                aria-valuetext={`${Math.round(
+                  (st.muted ? 0 : st.volume) * 100,
+                )}%`}
+                data-testid="input-volume"
+              />
+            </div>
+          )}
+
+          {compact && (
+            <DownloadLink
+              episode={episode}
+              className="btn btn-ghost btn-sm"
+              label={refined ? 'Download MP3' : 'MP3'}
+            />
+          )}
+        </div>
+      )}
+
+      {controls !== 'secondary' && st.error && (
         <p className="inline-error" role="alert">
           {st.error}
         </p>

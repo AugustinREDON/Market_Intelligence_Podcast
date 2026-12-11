@@ -1964,3 +1964,34 @@
   }
 }
 
+
+/* Phone: extra controls begin below the opening screen. */
+@media (max-width: 719px) {
+  .expanded-player-first-screen {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(
+      100dvh - 40px -
+      env(safe-area-inset-top) -
+      env(safe-area-inset-bottom)
+    );
+  }
+
+  .expanded-player-first-screen .expanded-player-body {
+    flex: 1;
+  }
+
+  .expanded-player-extras {
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
+  .expanded-player-extras .transport {
+    margin-top: 0;
+  }
+}
+
+.expanded-player .transport > .transport-secondary:first-child {
+  display: flex;
+}

@@ -37,12 +37,69 @@ export const href = {
 };
 
 export function useRoute(): Route {
-  const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash));
+  const [route, setRoute] = useState<Route>(() =>
+    parseHash(window.location.hash),
+  );
+
   useEffect(() => {
-    const on = () => setRoute(parseHash(window.location.hash));
-    window.addEventListener('hashchange', on);
-    return () => window.removeEventListener('hashchange', on);
+    const update = () => {
+      setRoute(parseHash(window.location.hash));
+    };
+
+    const onClick = (event: MouseEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      const link = target.closest<HTMLAnchorElement>('a[href]');
+      if (
+        !link ||
+        link.hasAttribute('download') ||
+        (link.target && link.target !== '_self')
+      ) {
+        return;
+      }
+
+      const url = new URL(link.href, window.location.href);
+
+      if (
+        url.origin !== window.location.origin ||
+        url.pathname !== window.location.pathname ||
+        url.search !== window.location.search ||
+        !url.hash.startsWith('#/')
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+
+      if (url.hash !== window.location.hash) {
+        window.history.pushState(null, '', url.href);
+        update();
+      }
+    };
+
+    document.addEventListener('click', onClick);
+    window.addEventListener('hashchange', update);
+    window.addEventListener('popstate', update);
+
+    return () => {
+      document.removeEventListener('click', onClick);
+      window.removeEventListener('hashchange', update);
+      window.removeEventListener('popstate', update);
+    };
   }, []);
+
   return route;
 }
 
