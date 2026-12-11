@@ -5,6 +5,7 @@ import { useContent } from '../state/content';
 import { usePlayer, usePlayerState } from '../state/player';
 //import { THEMES, useTheme } from '../state/theme';
 import { PauseIcon, PlayIcon } from './Icons';
+import { useEffect, useRef, useState } from 'react';
 
 export function Wordmark() {
   return (
@@ -84,6 +85,45 @@ export function TopNav({ route }: { route: Route }) {
   );
 }
 
+function NowPlayingTitle({ title }: { title: string }) {
+  const containerRef = useRef<HTMLSpanElement>(null);
+  const textRef = useRef<HTMLSpanElement>(null);
+  const [distance, setDistance] = useState(0);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    const text = textRef.current;
+    if (!container || !text) return;
+
+    const measure = () => {
+      setDistance(Math.max(0, text.scrollWidth - container.clientWidth));
+    };
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(container);
+    observer.observe(text);
+    measure();
+
+    return () => observer.disconnect();
+  }, [title]);
+
+  return (
+    <span
+      ref={containerRef}
+      className={`nowbar-title${distance > 0 ? ' is-scrolling' : ''}`}
+      title={title}
+      style={{
+        ['--title-scroll' as string]: `-${distance}px`,
+        ['--title-duration' as string]: `${Math.max(8, distance / 25 + 4)}s`,
+      }}
+    >
+      <span ref={textRef} className="nowbar-title-text">
+        {title}
+      </span>
+    </span>
+  );
+}
+
 /**
  * Slim persistent bar, shown when an episode is loaded but its full player
  * isn't on screen (other routes, or an archive episode on the dashboard).
@@ -109,7 +149,7 @@ export function NowPlayingBar({ hiddenForEpisodeId }: { hiddenForEpisodeId: stri
         </button>
         <div className="nowbar-text">
           <span className="eyebrow">{s.playing ? 'Now playing' : 'Paused'}</span>
-          <span className="nowbar-title">{ep.title}</span>
+          <NowPlayingTitle title={ep.title} />
         </div>
         <span className="mono nowbar-time">
           {formatDuration(s.currentTime)} / {formatDuration(s.duration || ep.audioDurationSeconds)}

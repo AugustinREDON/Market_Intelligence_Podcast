@@ -194,6 +194,7 @@ export function EpisodePlayer({
       className={`panel player ${compact ? 'player-compact' : ''} ${refinedCls}`}
       aria-labelledby={titleId}
       data-testid={`panel-player-${variant}`}
+      data-episode-player={episode.episodeId}
     >
 {refined ? (
 <>

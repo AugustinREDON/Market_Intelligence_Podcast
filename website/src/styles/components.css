@@ -1268,11 +1268,40 @@
   font-size: 0.6875rem;
 }
 .nowbar-title {
+  display: block;
   font-size: var(--text-sm);
   font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
+}
+
+.nowbar-title-text {
+  display: block;
+  width: max-content;
+}
+
+.nowbar-title.is-scrolling .nowbar-title-text {
+  animation: nowbar-title-scroll var(--title-duration) linear infinite alternate;
+}
+
+@keyframes nowbar-title-scroll {
+  0%, 15% {
+    transform: translateX(0);
+  }
+
+  85%, 100% {
+    transform: translateX(var(--title-scroll));
+  }
+}
+
+/* Keep the title still for people who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .nowbar-title.is-scrolling .nowbar-title-text {
+    animation: none;
+    width: auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
 .nowbar-time {
   font-size: var(--text-xs);

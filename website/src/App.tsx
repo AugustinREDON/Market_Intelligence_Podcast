@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { dailyState } from './content/selectors';
 import { href, useRoute } from './lib/router';
 import { useContent } from './state/content';
@@ -21,6 +21,7 @@ export function App() {
   const { state } = useContent();
   const mainRef = useRef<HTMLElement>(null);
   const first = useRef(true);
+  const [fullPlayerVisible, setFullPlayerVisible] = useState(true);
   const routeKey = route.name === 'briefing' ? `briefing:${route.editionId}` : route.name;
 
   // Route scope for page-specific styling (the Forest homepage redesign is limited to the dashboard).
@@ -39,9 +40,44 @@ export function App() {
     mainRef.current?.focus({ preventScroll: true });
   }, [routeKey, route.name]);
 
-  // Hide the now-playing bar when the latest episode's full player is already on screen.
   const latestId =
-    route.name === 'dashboard' && state.status === 'ready' ? dailyState(state.manifest).latestEpisode?.episodeId ?? null : null;
+    route.name === 'dashboard' && state.status === 'ready'
+      ? dailyState(state.manifest).latestEpisode?.episodeId ?? null
+      : null;
+
+  // Hide the bar only while a dashboard player for this episode is visible.
+  useEffect(() => {
+    if (!latestId) return;
+
+    setFullPlayerVisible(true);
+
+    const players = Array.from(
+      mainRef.current?.querySelectorAll<HTMLElement>('[data-episode-player]') ?? [],
+    ).filter((element) => element.dataset.episodePlayer === latestId);
+
+    const visiblePlayers = new Set<Element>();
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const visible =
+          entry.isIntersecting &&
+          entry.boundingClientRect.width > 0 &&
+          entry.boundingClientRect.height > 0;
+
+        if (visible) {
+          visiblePlayers.add(entry.target);
+        } else {
+          visiblePlayers.delete(entry.target);
+        }
+      }
+
+      setFullPlayerVisible(visiblePlayers.size > 0);
+    });
+
+    players.forEach((element) => observer.observe(element));
+
+    return () => observer.disconnect();
+  }, [latestId]);
 
   return (
     <>
@@ -69,7 +105,7 @@ export function App() {
           </div>
         )}
       </main>
-      <NowPlayingBar hiddenForEpisodeId={latestId} />
+          <NowPlayingBar hiddenForEpisodeId={fullPlayerVisible ? latestId : null} />
       <Footer />
     </>
   );
