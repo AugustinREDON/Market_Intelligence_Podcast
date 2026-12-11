@@ -6,6 +6,7 @@ import { usePlayer, usePlayerState } from '../state/player';
 //import { THEMES, useTheme } from '../state/theme';
 import { PauseIcon, PlayIcon } from './Icons';
 import { useEffect, useRef, useState } from 'react';
+import { ExpandedPlayer } from './ExpandedPlayer';
 
 export function Wordmark() {
   return (
@@ -128,34 +129,85 @@ function NowPlayingTitle({ title }: { title: string }) {
  * Slim persistent bar, shown when an episode is loaded but its full player
  * isn't on screen (other routes, or an archive episode on the dashboard).
  */
-export function NowPlayingBar({ hiddenForEpisodeId }: { hiddenForEpisodeId: string | null }) {
+export function NowPlayingBar({
+  hiddenForEpisodeId,
+}: {
+  hiddenForEpisodeId: string | null;
+}) {
   const s = usePlayerState();
   const player = usePlayer();
-  if (!s.episode || s.episode.episodeId === hiddenForEpisodeId) return null;
+  const barRef = useRef<HTMLDivElement>(null);
+  const [expandedBottom, setExpandedBottom] = useState<number | null>(null);
+
+  if (
+    !s.episode ||
+    (s.episode.episodeId === hiddenForEpisodeId && expandedBottom === null)
+  ) {
+    return null;
+  }
+
   const ep = s.episode;
   const pct = s.duration ? (s.currentTime / s.duration) * 100 : 0;
+
   return (
-    <div className="nowbar" role="region" aria-label="Now playing" data-testid="bar-now-playing">
-      <div className="nowbar-progress" style={{ width: `${pct}%` }} aria-hidden="true" />
-      <div className="container nowbar-inner">
-        <button
-          type="button"
-          className={`play-btn play-sm ${s.playing ? 'is-playing' : ''}`}
-          onClick={() => player.toggle(ep)}
-          aria-label={s.playing ? `Pause: ${ep.title}` : `Resume: ${ep.title}`}
-          data-testid="button-nowbar-toggle"
-        >
-          {s.playing ? <PauseIcon size={14} /> : <PlayIcon size={14} />}
-        </button>
-        <div className="nowbar-text">
-          <span className="eyebrow">{s.playing ? 'Now playing' : 'Paused'}</span>
-          <NowPlayingTitle title={ep.title} />
+    <>
+      <div
+        ref={barRef}
+        className="nowbar"
+        role="region"
+        aria-label="Now playing"
+        data-testid="bar-now-playing"
+      >
+        <div
+          className="nowbar-progress"
+          style={{ width: `${pct}%` }}
+          aria-hidden="true"
+        />
+
+        <div className="container nowbar-inner">
+          <button
+            type="button"
+            className={`play-btn play-sm ${s.playing ? 'is-playing' : ''}`}
+            onClick={() => player.toggle(ep)}
+            aria-label={s.playing ? `Pause: ${ep.title}` : `Resume: ${ep.title}`}
+            data-testid="button-nowbar-toggle"
+          >
+            {s.playing ? <PauseIcon size={14} /> : <PlayIcon size={14} />}
+          </button>
+
+          <button
+            type="button"
+            className="nowbar-text nowbar-open"
+            aria-label={`Open player: ${ep.title}`}
+            aria-haspopup="dialog"
+            onClick={() => {
+              const top = barRef.current?.getBoundingClientRect().top;
+              setExpandedBottom(
+                top == null ? 76 : window.innerHeight - top + 12,
+              );
+            }}
+          >
+            <span className="eyebrow">
+              {s.playing ? 'Now playing' : 'Paused'}
+            </span>
+            <NowPlayingTitle title={ep.title} />
+          </button>
+
+          <span className="mono nowbar-time">
+            {formatDuration(s.currentTime)} /{' '}
+            {formatDuration(s.duration || ep.audioDurationSeconds)}
+          </span>
         </div>
-        <span className="mono nowbar-time">
-          {formatDuration(s.currentTime)} / {formatDuration(s.duration || ep.audioDurationSeconds)}
-        </span>
       </div>
-    </div>
+
+      {expandedBottom !== null && (
+        <ExpandedPlayer
+          episode={ep}
+          bottom={expandedBottom}
+          onClose={() => setExpandedBottom(null)}
+        />
+      )}
+    </>
   );
 }
 
